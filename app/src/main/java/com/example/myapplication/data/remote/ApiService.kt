@@ -36,4 +36,11 @@ interface ApiService {
         // si no, code() dice qué ha fallado (404, 500…)
     ): Response<List<MostrarVideojuegoDTO>>
 
+
+    @GET("api/videojuegos/plataformas")
+    suspend fun listarPlataformas(): Response<List<String>>
+
+    @GET("api/videojuegos/generos")
+    suspend fun listarGeneros(): Response<List<String>>
+
 }

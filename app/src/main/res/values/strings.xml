@@ -30,11 +30,23 @@
 
     <!-- Catálogo -->
 
-    <string name="catalogo_sin_resultados">No hay juegos que coincidan</string>
     <string name="catalogo_titulo">Catálogo</string>
     <string name="catalogo_subtitulo">Elige tu próxima partida.</string>
+    <string name="catalogo_sin_resultados">No hay juegos que coincidan</string>
     <string name="buscar_placeholder">Busca tu próximo clásico…</string>
     <string name="buscar">Buscar</string>
+
+    <!-- Filtros del catálogo -->
+
+    <string name="filtros_plataforma">Plataforma</string>
+    <string name="filtros_genero">Género</string>
+    <string name="filtros_modalidad">Modalidad</string>
+    <string name="filtros_todas">Todas</string>
+    <string name="filtros_compra">Compra</string>
+    <string name="filtros_alquiler">Alquiler</string>
+    <string name="filtros_limpiar">Limpiar</string>
+    <string name="filtros_aplicar">Aplicar</string>
+    <string name="filtros_contador">%1$s (%2$d)</string>
 
     <!-- Login -->
 
@@ -86,7 +98,14 @@
 
     <!-- Enlace del login al registro -->
 
-    <string name="login_sin_cuenta">¿Tu primera partida?</string>
-    <string name="login_crear_cuenta">Crear una cuenta</string>
+    <string name="filtros_boton">Filtros</string>
+    <string name="filtros_plataforma">Plataforma</string>
+    <string name="filtros_genero">Género</string>
+    <string name="filtros_modalidad">Modalidad</string>
+    <string name="filtros_todas">Todas</string>
+    <string name="filtros_compra">Compra</string>
+    <string name="filtros_alquiler">Alquiler</string>
+    <string name="filtros_limpiar">Limpiar</string>
+    <string name="filtros_aplicar">Aplicar</string>
 
 </resources>

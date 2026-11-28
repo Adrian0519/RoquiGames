@@ -18,7 +18,40 @@ class VideojuegosRepository {
         precioMax: Double? = null
     ): Result<List<MostrarVideojuegoDTO>> {
         return try {
-            val respuesta = api.listarVideojuegos(titulo, plataformas, generos, modalidad, precioMin, precioMax)
+            val respuesta =
+                api.listarVideojuegos(titulo, plataformas, generos, modalidad, precioMin, precioMax)
+
+            if (respuesta.isSuccessful && respuesta.body() != null) {
+                Result.success(respuesta.body()!!)
+            } else if (respuesta.code() >= 500) {
+                Result.failure(MensajeException(R.string.error_servidor))
+            } else {
+                Result.failure(MensajeException(R.string.error_generico))
+            }
+        } catch (e: Exception) {
+            Result.failure(MensajeException(R.string.error_conexion))
+        }
+    }
+
+    suspend fun listarPlataformas(): Result<List<String>> {
+        return try {
+            val respuesta = api.listarPlataformas()
+
+            if (respuesta.isSuccessful && respuesta.body() != null) {
+                Result.success(respuesta.body()!!)
+            } else if (respuesta.code() >= 500) {
+                Result.failure(MensajeException(R.string.error_servidor))
+            } else {
+                Result.failure(MensajeException(R.string.error_generico))
+            }
+        } catch (e: Exception) {
+            Result.failure(MensajeException(R.string.error_conexion))
+        }
+    }
+
+    suspend fun listarGeneros(): Result<List<String>> {
+        return try {
+            val respuesta = api.listarGeneros()
 
             if (respuesta.isSuccessful && respuesta.body() != null) {
                 Result.success(respuesta.body()!!)

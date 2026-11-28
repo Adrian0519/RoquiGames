@@ -24,6 +24,7 @@ class CatalogoViewModel : ViewModel() {
 
     init {
         cargarJuegos()
+        cargarOpciones()
     }
 
     fun cambiarBusqueda(texto: String) {
@@ -41,7 +42,13 @@ class CatalogoViewModel : ViewModel() {
 
             val titulo = _uiState.value.busqueda.ifBlank { null }
 
-            repository.listar(titulo = titulo)
+            val estado = _uiState.value
+            repository.listar(
+                titulo = titulo,
+                plataformas = estado.plataformasMarcadas.toList().ifEmpty { null },
+                generos = estado.generosMarcados.toList().ifEmpty { null },
+                modalidad = estado.modalidad
+            )
                 .onSuccess { lista ->
                     _uiState.update { it.copy(cargando = false, juegos = lista.map { dto -> dto.toJuego() }) }
                 }.onFailure { e ->
@@ -53,4 +60,61 @@ class CatalogoViewModel : ViewModel() {
                 }
         }
     }
+
+    fun cargarOpciones(){
+        viewModelScope.launch {
+            repository.listarPlataformas()
+                .onSuccess { lista -> _uiState.update { it.copy(plataformas = lista) } }
+
+            repository.listarGeneros()
+                .onSuccess { lista -> _uiState.update { it.copy(generos = lista) } }
+        }
+    }
+
+
+    fun abrirFiltro(filtro: String) {
+        _uiState.update { it.copy(filtroAbierto = filtro) }
+    }
+
+    fun cerrarFiltro() {
+        _uiState.update { it.copy(filtroAbierto = null) }
+    }
+
+    fun alternarPlataforma(nombre: String) {
+        _uiState.update {
+            val marcadas = if (nombre in it.plataformasMarcadas) it.plataformasMarcadas - nombre
+            else it.plataformasMarcadas + nombre
+            it.copy(plataformasMarcadas = marcadas)
+        }
+    }
+
+    fun alternarGenero(nombre: String) {
+        _uiState.update {
+            val marcadas = if (nombre in it.generosMarcados) it.generosMarcados - nombre
+            else it.generosMarcados + nombre
+            it.copy(generosMarcados = marcadas)
+        }
+    }
+
+    fun cambiarModalidad(modalidad: String?) {
+        _uiState.update { it.copy(modalidad = modalidad) }
+    }
+
+    fun limpiarFiltros() {
+        _uiState.update {
+            it.copy(
+                plataformasMarcadas = emptySet(),
+                generosMarcados = emptySet(),
+                modalidad = null,
+                filtroAbierto = null
+            )
+        }
+        cargarJuegos()
+    }
+
+    fun aplicarFiltros() {
+        _uiState.update { it.copy(filtroAbierto = null) }
+        cargarJuegos()
+    }
+
 }
