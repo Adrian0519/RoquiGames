@@ -31,6 +31,8 @@ import com.example.myapplication.components.TarjetaCatalogo
 import com.example.myapplication.components.BarraBusqueda
 import com.example.myapplication.data.model.Juego
 import com.example.myapplication.R
+import com.example.myapplication.components.BarraFiltros
+import com.example.myapplication.components.HojaFiltro
 import com.example.myapplication.components.MensajeError
 import com.example.myapplication.viewmodel.CatalogoViewModel
 
@@ -49,7 +51,11 @@ fun CatalogoScreen(
     ) {
         item(span = { GridItemSpan(maxLineSpan) }) {
             Column {
-                Text(stringResource(R.string.catalogo_titulo), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                Text(
+                    stringResource(R.string.catalogo_titulo),
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold
+                )
                 Spacer(modifier = Modifier.height(16.dp))
                 Text(
                     stringResource(R.string.catalogo_subtitulo),
@@ -61,6 +67,15 @@ fun CatalogoScreen(
                     texto = uiState.busqueda,
                     onTextoChange = { viewModel.cambiarBusqueda(it) }
                 )
+                Spacer(modifier = Modifier.height(12.dp))
+                BarraFiltros(
+                    numPlataformas = uiState.plataformasMarcadas.size,
+                    numGeneros = uiState.generosMarcados.size,
+                    modalidad = uiState.modalidad,
+                    onFiltroClick = { viewModel.abrirFiltro(it) }
+                )
+                Spacer(modifier = Modifier.height(8.dp))
+                MensajeError(error = uiState.error, errorRes = uiState.errorRes)
                 Spacer(modifier = Modifier.height(8.dp))
                 MensajeError(error = uiState.error, errorRes = uiState.errorRes)
             }
@@ -68,7 +83,10 @@ fun CatalogoScreen(
 
         if (uiState.cargando) {
             item(span = { GridItemSpan(maxLineSpan) }) {
-                Box(modifier = Modifier.fillMaxWidth().padding(24.dp), contentAlignment = Alignment.Center) {
+                Box(
+                    modifier = Modifier.fillMaxWidth().padding(24.dp),
+                    contentAlignment = Alignment.Center
+                ) {
                     CircularProgressIndicator()
                 }
             }
@@ -88,5 +106,24 @@ fun CatalogoScreen(
             TarjetaCatalogo(juego)
         }
     }
+
+    // Solo se pinta la hoja si hay un filtro abierto
+    uiState.filtroAbierto?.let { filtro ->
+        HojaFiltro(
+            filtro = filtro,
+            plataformas = uiState.plataformas,
+            generos = uiState.generos,
+            plataformasMarcadas = uiState.plataformasMarcadas,
+            generosMarcados = uiState.generosMarcados,
+            modalidad = uiState.modalidad,
+            onPlataformaClick = { viewModel.alternarPlataforma(it) },
+            onGeneroClick = { viewModel.alternarGenero(it) },
+            onModalidadClick = { viewModel.cambiarModalidad(it) },
+            onLimpiar = { viewModel.limpiarFiltros() },
+            onAplicar = { viewModel.aplicarFiltros() },
+            onCerrar = { viewModel.cerrarFiltro() }
+        )
+    }
 }
+
 

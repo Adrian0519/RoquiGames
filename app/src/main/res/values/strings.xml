@@ -59,6 +59,11 @@
     <string name="login_ocultar">Ocultar</string>
     <string name="login_boton">Iniciar sesión</string>
 
+    <!-- Enlace del login al registro -->
+
+    <string name="login_sin_cuenta">¿Tu primera partida?</string>
+    <string name="login_crear_cuenta">Crear una cuenta</string>
+
     <!-- Perfil -->
 
     <string name="perfil_titulo">Perfil</string>
@@ -95,17 +100,5 @@
     <string name="registro_boton">Crear mi cuenta</string>
     <string name="registro_ya_tienes_cuenta">¿Ya tienes cuenta?</string>
     <string name="registro_inicia_sesion">Inicia sesión</string>
-
-    <!-- Enlace del login al registro -->
-
-    <string name="filtros_boton">Filtros</string>
-    <string name="filtros_plataforma">Plataforma</string>
-    <string name="filtros_genero">Género</string>
-    <string name="filtros_modalidad">Modalidad</string>
-    <string name="filtros_todas">Todas</string>
-    <string name="filtros_compra">Compra</string>
-    <string name="filtros_alquiler">Alquiler</string>
-    <string name="filtros_limpiar">Limpiar</string>
-    <string name="filtros_aplicar">Aplicar</string>
 
 </resources>
