@@ -2,11 +2,14 @@ package com.example.myapplication.data.remote
 
 import com.example.myapplication.data.model.LoginDTO
 import com.example.myapplication.data.model.LoginRespuestaDTO
+import com.example.myapplication.data.model.MostrarVideojuegoDTO
 import com.example.myapplication.data.model.PerfilUsuarioDTO
 import com.example.myapplication.data.model.RegistrarUsuarioDTO
 import retrofit2.Response
 import retrofit2.http.Body
+import retrofit2.http.GET
 import retrofit2.http.POST
+import retrofit2.http.Query
 
 interface ApiService {
 
@@ -15,4 +18,22 @@ interface ApiService {
 
     @POST("api/usuarios/registro")
     suspend fun registrar(@Body registrarUsuarioDTO: RegistrarUsuarioDTO): Response<PerfilUsuarioDTO>
+
+    @GET("api/videojuegos")
+    suspend fun listarVideojuegos(
+
+        // Cada @Query añade un filtro a la URL: ?titulo=zel
+        // Si vale null, no se añade (= null: si no se pasa, vale null)
+
+        @Query("titulo") titulo: String? = null,
+        @Query("plataforma") plataformas: List<String>? = null,
+        @Query("genero") generos: List<String>? = null,
+        @Query("modalidad") modalidad: String? = null,
+        @Query("precioMin") precioMin: Double? = null,
+        @Query("precioMax") precioMax: Double? = null
+
+        // Devuelve la respuesta de la API: si ha ido bien, body() trae la lista de juegos;
+        // si no, code() dice qué ha fallado (404, 500…)
+    ): Response<List<MostrarVideojuegoDTO>>
+
 }

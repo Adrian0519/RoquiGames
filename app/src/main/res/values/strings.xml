@@ -30,6 +30,7 @@
 
     <!-- Catálogo -->
 
+    <string name="catalogo_sin_resultados">No hay juegos que coincidan</string>
     <string name="catalogo_titulo">Catálogo</string>
     <string name="catalogo_subtitulo">Elige tu próxima partida.</string>
     <string name="buscar_placeholder">Busca tu próximo clásico…</string>
@@ -87,4 +88,5 @@
 
     <string name="login_sin_cuenta">¿Tu primera partida?</string>
     <string name="login_crear_cuenta">Crear una cuenta</string>
+
 </resources>
