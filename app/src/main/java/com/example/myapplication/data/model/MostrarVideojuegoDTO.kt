@@ -21,7 +21,7 @@ data class MostrarVideojuegoDTO(
 fun MostrarVideojuegoDTO.toJuego(): Juego = Juego(titulo, plataforma, formatearPrecio(precioCompra) ?: "—",
     if (disponibleAlquiler) formatearPrecio(precioAlquiler) else null, idVideojuego)
 
-private fun formatearPrecio(precio: Double?): String? {
+fun formatearPrecio(precio: Double?): String? {
     if (precio == null) return null
     return String.format(Locale.forLanguageTag("es-ES"), "%.2f €", precio)
 }
