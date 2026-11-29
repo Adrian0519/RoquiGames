@@ -64,4 +64,20 @@ class VideojuegosRepository {
             Result.failure(MensajeException(R.string.error_conexion))
         }
     }
+
+    suspend fun obtener(id : Int): Result<MostrarVideojuegoDTO> {
+        return try {
+            val respuesta = api.obtenerVideojuego(id)
+
+            if (respuesta.isSuccessful && respuesta.body() != null) {
+                Result.success(respuesta.body()!!)
+            } else if (respuesta.code() >= 500) {
+                Result.failure(MensajeException(R.string.error_servidor))
+            } else {
+                Result.failure(MensajeException(R.string.error_generico))
+            }
+        } catch (e: Exception) {
+            Result.failure(MensajeException(R.string.error_conexion))
+        }
+    }
 }

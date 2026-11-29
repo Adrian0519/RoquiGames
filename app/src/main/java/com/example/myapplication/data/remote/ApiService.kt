@@ -9,6 +9,7 @@ import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.GET
 import retrofit2.http.POST
+import retrofit2.http.Path
 import retrofit2.http.Query
 
 interface ApiService {
@@ -42,5 +43,8 @@ interface ApiService {
 
     @GET("api/videojuegos/generos")
     suspend fun listarGeneros(): Response<List<String>>
+
+    @GET("api/videojuegos/{id}")
+    suspend fun obtenerVideojuego(@Path("id") id: Int): Response<MostrarVideojuegoDTO>
 
 }

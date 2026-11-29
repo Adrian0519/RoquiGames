@@ -18,14 +18,8 @@ data class MostrarVideojuegoDTO(
 )
 
 // Convierte el juego de la API en el Juego que usan las tarjetas
-fun MostrarVideojuegoDTO.toJuego(): Juego {
-    return Juego(
-        titulo = titulo,
-        plataforma = plataforma,
-        precioCompra = formatearPrecio(precioCompra) ?: "—",
-        precioAlquiler = if (disponibleAlquiler) formatearPrecio(precioAlquiler) else null
-    )
-}
+fun MostrarVideojuegoDTO.toJuego(): Juego = Juego(titulo, plataforma, formatearPrecio(precioCompra) ?: "—",
+    if (disponibleAlquiler) formatearPrecio(precioAlquiler) else null, idVideojuego)
 
 private fun formatearPrecio(precio: Double?): String? {
     if (precio == null) return null
