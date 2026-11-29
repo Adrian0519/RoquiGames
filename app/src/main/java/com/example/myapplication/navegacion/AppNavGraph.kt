@@ -3,11 +3,14 @@ package com.example.myapplication.navegacion
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.navArgument
 import com.example.myapplication.data.Sesion
 import com.example.myapplication.screens.CarritoScreen
 import com.example.myapplication.screens.CatalogoScreen
+import com.example.myapplication.screens.DetalleScreen
 import com.example.myapplication.screens.InicioScreen
 import com.example.myapplication.screens.LoginScreen
 import com.example.myapplication.screens.PerfilScreen
@@ -24,7 +27,9 @@ fun AppNavGraph(
         modifier = modifier
     ) {
         composable(Routes.INICIO) { InicioScreen() }
-        composable(Routes.CATALOGO) { CatalogoScreen() }
+        composable(Routes.CATALOGO) {
+            CatalogoScreen(onJuegoClick = { id -> navController.navigate(Routes.detalle(id)) })
+        }
         composable(Routes.CARRITO) { CarritoScreen() }
         composable(Routes.PERFIL) {
             if (Sesion.usuario == null) {
@@ -42,5 +47,15 @@ fun AppNavGraph(
                 onRegistrado = { navController.popBackStack() }
             )
         }
+
+        composable(
+            Routes.DETALLE,
+            arguments = listOf(navArgument("id") { type = NavType.IntType })
+        ) { entrada ->
+            val id = entrada.arguments?.getInt("id") ?: 0
+            DetalleScreen(id = id, onVolver = { navController.popBackStack() })
+        }
+
+
     }
 }

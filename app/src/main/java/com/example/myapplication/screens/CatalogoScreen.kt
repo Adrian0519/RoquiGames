@@ -39,6 +39,7 @@ import com.example.myapplication.viewmodel.CatalogoViewModel
 @Composable
 fun CatalogoScreen(
     modifier: Modifier = Modifier,
+    onJuegoClick: (Int) -> Unit = {},
     viewModel: CatalogoViewModel = viewModel()
 ) {
     val uiState by viewModel.uiState.collectAsState()
@@ -102,7 +103,7 @@ fun CatalogoScreen(
         }
 
         items(uiState.juegos) { juego ->
-            TarjetaCatalogo(juego)
+            TarjetaCatalogo(juego, onClick = { onJuegoClick(juego.id) })
         }
     }
 

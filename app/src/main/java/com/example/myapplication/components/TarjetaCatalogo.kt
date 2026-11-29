@@ -24,8 +24,8 @@ import androidx.compose.ui.unit.dp
 import com.example.myapplication.data.model.Juego
 
 @Composable
-fun TarjetaCatalogo(juego: Juego) {
-    Card(shape = RoundedCornerShape(16.dp)) {
+fun TarjetaCatalogo(juego: Juego , onClick: () -> Unit = {}) {
+    Card(onClick = onClick, shape = RoundedCornerShape(16.dp)) {
         Column(modifier = Modifier.padding(10.dp)) {
             // Hueco de la imagen
             Box(
