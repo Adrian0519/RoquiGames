@@ -23,6 +23,7 @@ fun BarraFiltros(
     numPlataformas: Int,
     numGeneros: Int,
     modalidad: String?,
+    precioMax: String,
     onFiltroClick: (String) -> Unit
 ) {
     Row(
@@ -47,6 +48,12 @@ fun BarraFiltros(
             },
             activo = modalidad != null,
             onClick = { onFiltroClick("modalidad") }
+        )
+        ChipFiltro(
+            texto = if (precioMax.isNotBlank()) stringResource(R.string.filtros_hasta, precioMax)
+            else stringResource(R.string.filtros_precio),
+            activo = precioMax.isNotBlank(),
+            onClick = { onFiltroClick("precio") }
         )
     }
 }

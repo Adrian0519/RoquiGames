@@ -72,10 +72,9 @@ fun CatalogoScreen(
                     numPlataformas = uiState.plataformasMarcadas.size,
                     numGeneros = uiState.generosMarcados.size,
                     modalidad = uiState.modalidad,
+                    precioMax = uiState.precioMax,
                     onFiltroClick = { viewModel.abrirFiltro(it) }
                 )
-                Spacer(modifier = Modifier.height(8.dp))
-                MensajeError(error = uiState.error, errorRes = uiState.errorRes)
                 Spacer(modifier = Modifier.height(8.dp))
                 MensajeError(error = uiState.error, errorRes = uiState.errorRes)
             }
@@ -116,6 +115,8 @@ fun CatalogoScreen(
             plataformasMarcadas = uiState.plataformasMarcadas,
             generosMarcados = uiState.generosMarcados,
             modalidad = uiState.modalidad,
+            precioMax = uiState.precioMax,
+            onPrecioMaxChange = { viewModel.cambiarPrecioMax(it) },
             onPlataformaClick = { viewModel.alternarPlataforma(it) },
             onGeneroClick = { viewModel.alternarGenero(it) },
             onModalidadClick = { viewModel.cambiarModalidad(it) },

@@ -47,7 +47,8 @@ class CatalogoViewModel : ViewModel() {
                 titulo = titulo,
                 plataformas = estado.plataformasMarcadas.toList().ifEmpty { null },
                 generos = estado.generosMarcados.toList().ifEmpty { null },
-                modalidad = estado.modalidad
+                modalidad = estado.modalidad,
+                precioMax = estado.precioMax.replace(',', '.').toDoubleOrNull()
             )
                 .onSuccess { lista ->
                     _uiState.update { it.copy(cargando = false, juegos = lista.map { dto -> dto.toJuego() }) }
@@ -106,6 +107,7 @@ class CatalogoViewModel : ViewModel() {
                 plataformasMarcadas = emptySet(),
                 generosMarcados = emptySet(),
                 modalidad = null,
+                precioMax = "",
                 filtroAbierto = null
             )
         }
@@ -115,6 +117,10 @@ class CatalogoViewModel : ViewModel() {
     fun aplicarFiltros() {
         _uiState.update { it.copy(filtroAbierto = null) }
         cargarJuegos()
+    }
+
+    fun cambiarPrecioMax(texto: String) {
+        _uiState.update { it.copy(precioMax = texto) }
     }
 
 }

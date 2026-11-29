@@ -28,8 +28,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.example.myapplication.R
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.OutlinedTextField
 
 // Hoja que sube desde abajo con las opciones del filtro abierto
 @OptIn(ExperimentalMaterial3Api::class)
@@ -41,6 +44,8 @@ fun HojaFiltro(
     plataformasMarcadas: Set<String>,
     generosMarcados: Set<String>,
     modalidad: String?,
+    precioMax: String,
+    onPrecioMaxChange: (String) -> Unit,
     onPlataformaClick: (String) -> Unit,
     onGeneroClick: (String) -> Unit,
     onModalidadClick: (String?) -> Unit,
@@ -58,6 +63,18 @@ fun HojaFiltro(
                 "genero" -> {
                     TituloHoja(R.string.filtros_genero)
                     ListaCasillas(generos, generosMarcados, onGeneroClick)
+                }
+                "precio" -> {
+                    TituloHoja(R.string.filtros_precio)
+                    OutlinedTextField(
+                        value = precioMax,
+                        onValueChange = onPrecioMaxChange,
+                        label = { Text(stringResource(R.string.filtros_precio_max)) },
+                        singleLine = true,
+                        // Teclado numérico
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                        modifier = Modifier.fillMaxWidth()
+                    )
                 }
                 else -> {
                     TituloHoja(R.string.filtros_modalidad)

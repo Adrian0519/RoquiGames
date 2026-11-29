@@ -11,6 +11,7 @@ data class CatalogoUIState(
     val plataformasMarcadas: Set<String> = emptySet(),
     val generosMarcados: Set<String> = emptySet(),
     val modalidad: String? = null,
+    val precioMax: String = "",
     // Hoja abierta: "plataforma", "genero", "modalidad" o null si no hay ninguna
     val filtroAbierto: String? = null,
     val cargando: Boolean = false,

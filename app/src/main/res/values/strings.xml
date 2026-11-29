@@ -47,6 +47,9 @@
     <string name="filtros_limpiar">Limpiar</string>
     <string name="filtros_aplicar">Aplicar</string>
     <string name="filtros_contador">%1$s (%2$d)</string>
+    <string name="filtros_precio">Precio</string>
+    <string name="filtros_precio_max">Precio máximo (€)</string>
+    <string name="filtros_hasta">Hasta %1$s €</string>
 
     <!-- Login -->
 
