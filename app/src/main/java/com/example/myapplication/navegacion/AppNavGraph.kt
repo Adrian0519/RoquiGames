@@ -26,7 +26,12 @@ fun AppNavGraph(
         startDestination = Routes.INICIO,
         modifier = modifier
     ) {
-        composable(Routes.INICIO) { InicioScreen() }
+        composable(Routes.INICIO) {
+            InicioScreen(
+                onJuegoClick = { id -> navController.navigate(Routes.detalle(id)) },
+                onVerCatalogo = { navController.navigate(Routes.CATALOGO) }
+            )
+        }
         composable(Routes.CATALOGO) {
             CatalogoScreen(onJuegoClick = { id -> navController.navigate(Routes.detalle(id)) })
         }

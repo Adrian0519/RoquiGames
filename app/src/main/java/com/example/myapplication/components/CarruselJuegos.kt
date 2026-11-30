@@ -24,7 +24,9 @@ fun CarruselJuegos(
     titulo: String,
     juegos: List<Juego>,
     textoEnlace: String? = null,
-    onEnlaceClick: () -> Unit = {}
+    onEnlaceClick: () -> Unit = {},
+    onJuegoClick: (Int) -> Unit = {},
+
 ) {
     Column {
         Row(
@@ -48,7 +50,7 @@ fun CarruselJuegos(
 
         LazyRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             items(juegos) { juego ->
-                TarjetaJuego(juego)
+                TarjetaJuego(juego, onClick = { onJuegoClick(juego.id) })
             }
         }
     }

@@ -26,9 +26,11 @@ fun JuegoDestacado(
     titulo: String,
     plataforma: String,
     precioCompra: String,
-    precioAlquiler: String
+    precioAlquiler: String,
+    onClick: () -> Unit = {}
 ) {
     Card(
+        onClick = onClick,
         modifier = Modifier
             .fillMaxWidth()
             .height(220.dp),

@@ -22,8 +22,9 @@ import androidx.compose.ui.unit.dp
 import com.example.myapplication.data.model.Juego
 
 @Composable
-fun TarjetaJuego(juego: Juego) {
+fun TarjetaJuego(juego: Juego, onClick: () -> Unit = {}) {
     Card(
+        onClick = onClick,
         modifier = Modifier.width(160.dp),
         shape = RoundedCornerShape(16.dp)
     ) {

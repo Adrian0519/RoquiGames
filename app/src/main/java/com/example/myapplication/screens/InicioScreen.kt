@@ -34,6 +34,8 @@ import com.example.myapplication.viewmodel.InicioViewModel
 @Composable
 fun InicioScreen(
     modifier: Modifier = Modifier,
+    onJuegoClick: (Int) -> Unit = {},
+    onVerCatalogo: () -> Unit = {},
     viewModel: InicioViewModel = viewModel()
 ) {
     val uiState by viewModel.uiState.collectAsState()
@@ -73,7 +75,8 @@ fun InicioScreen(
                 titulo = juego.titulo,
                 plataforma = juego.plataforma,
                 precioCompra = juego.precioCompra,
-                precioAlquiler = juego.precioAlquiler ?: "—"
+                precioAlquiler = juego.precioAlquiler ?: "—",
+                onClick = { onJuegoClick(juego.id) }
             )
         }
 
@@ -82,7 +85,9 @@ fun InicioScreen(
         CarruselJuegos(
             titulo = stringResource(R.string.inicio_recien_llegados),
             juegos = uiState.recienLlegados,
-            textoEnlace = stringResource(R.string.inicio_ver_catalogo)
+            textoEnlace = stringResource(R.string.inicio_ver_catalogo),
+            onEnlaceClick = onVerCatalogo,
+            onJuegoClick = onJuegoClick
         )
     }
 }
