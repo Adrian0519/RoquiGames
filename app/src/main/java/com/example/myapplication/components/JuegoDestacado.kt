@@ -25,7 +25,6 @@ import com.example.myapplication.R
 fun JuegoDestacado(
     titulo: String,
     plataforma: String,
-    anio: Int,
     precioCompra: String,
     precioAlquiler: String
 ) {
@@ -56,7 +55,7 @@ fun JuegoDestacado(
                     color = Color.White
                 )
                 Text(
-                    text = "$plataforma / $anio".uppercase(),
+                    text = plataforma.uppercase(),
                     style = MaterialTheme.typography.labelMedium,
                     color = Color.White.copy(alpha = 0.8f)
                 )

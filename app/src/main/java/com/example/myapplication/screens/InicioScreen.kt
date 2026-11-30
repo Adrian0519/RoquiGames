@@ -1,17 +1,22 @@
 package com.example.myapplication.screens
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
@@ -19,12 +24,20 @@ import androidx.compose.ui.unit.dp
 import com.example.myapplication.components.JuegoDestacado
 import com.example.myapplication.data.model.Juego
 import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.myapplication.R
 import com.example.myapplication.components.CarruselJuegos
 import com.example.myapplication.components.LogoRoqui
+import com.example.myapplication.components.MensajeError
+import com.example.myapplication.viewmodel.InicioViewModel
 
 @Composable
-fun InicioScreen(modifier: Modifier = Modifier) {
+fun InicioScreen(
+    modifier: Modifier = Modifier,
+    viewModel: InicioViewModel = viewModel()
+) {
+    val uiState by viewModel.uiState.collectAsState()
+
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -47,27 +60,30 @@ fun InicioScreen(modifier: Modifier = Modifier) {
 
         Spacer(modifier = Modifier.height(24.dp))
 
-        JuegoDestacado(
-            titulo = "Zelda: A Link to the Past",
-            plataforma = "Super Nintendo",
-            anio = 1991,
-            precioCompra = "35,00 €",
-            precioAlquiler = "7,00 €"
-        )
+        MensajeError(error = uiState.error, errorRes = uiState.errorRes)
+
+        if (uiState.cargando) {
+            Box(modifier = Modifier.fillMaxWidth().padding(24.dp), contentAlignment = Alignment.Center) {
+                CircularProgressIndicator()
+            }
+        }
+
+        uiState.destacado?.let { juego ->
+            JuegoDestacado(
+                titulo = juego.titulo,
+                plataforma = juego.plataforma,
+                precioCompra = juego.precioCompra,
+                precioAlquiler = juego.precioAlquiler ?: "—"
+            )
+        }
 
         Spacer(modifier = Modifier.height(32.dp))
 
         CarruselJuegos(
             titulo = stringResource(R.string.inicio_recien_llegados),
-            juegos = recienLlegados,
+            juegos = uiState.recienLlegados,
             textoEnlace = stringResource(R.string.inicio_ver_catalogo)
         )
     }
 }
 
-private val recienLlegados = listOf(
-    Juego("Pokémon Esmeralda", "Game Boy Advance", "45,00 €", "8,00 €"),
-    Juego("DOOM", "PC", "15,00 €", null),
-    Juego("Sonic the Hedgehog", "Sega Mega Drive", "18,00 €", "3,00 €"),
-    Juego("GTA: San Andreas", "PlayStation 2", "20,00 €", "4,00 €")
-)
