@@ -26,16 +26,19 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import coil.compose.AsyncImage
 import com.example.myapplication.R
 import com.example.myapplication.components.ChipsGeneros
 import com.example.myapplication.components.MensajeError
 import com.example.myapplication.components.TarjetaPrecio
 import com.example.myapplication.data.model.MostrarVideojuegoDTO
 import com.example.myapplication.data.model.formatearPrecio
+import com.example.myapplication.data.model.urlImagen
 import com.example.myapplication.viewmodel.DetalleViewModel
 
 @Composable
@@ -82,7 +85,13 @@ private fun ContenidoDetalle(juego: MostrarVideojuegoDTO) {
             .fillMaxWidth()
             .height(220.dp)
             .background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(16.dp))
-    )
+    ) { AsyncImage(
+            model = urlImagen(juego.imagen),
+            contentDescription = juego.titulo,
+            contentScale = ContentScale.Fit,
+            modifier = Modifier.fillMaxSize()
+        )
+    }
 
     Spacer(modifier = Modifier.height(20.dp))
 

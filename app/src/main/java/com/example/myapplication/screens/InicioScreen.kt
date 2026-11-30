@@ -76,6 +76,7 @@ fun InicioScreen(
                 plataforma = juego.plataforma,
                 precioCompra = juego.precioCompra,
                 precioAlquiler = juego.precioAlquiler ?: "—",
+                imagen = juego.imagen,
                 onClick = { onJuegoClick(juego.id) }
             )
         }
