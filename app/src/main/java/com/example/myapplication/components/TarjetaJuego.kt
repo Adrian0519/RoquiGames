@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -16,9 +17,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import coil.compose.AsyncImage
 import com.example.myapplication.data.model.Juego
 
 @Composable
@@ -29,20 +32,26 @@ fun TarjetaJuego(juego: Juego, onClick: () -> Unit = {}) {
         shape = RoundedCornerShape(16.dp)
     ) {
         Column(modifier = Modifier.padding(10.dp)) {
-            // Hueco de la imagen, con la plataforma encima
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(110.dp)
                     .clip(RoundedCornerShape(12.dp))
                     .background(Color(0xFF2B3A55))
-                    .padding(8.dp)
             ) {
+                // Carátula; si no hay imagen se ve solo el fondo azul
+                AsyncImage(
+                    model = juego.imagen,
+                    contentDescription = juego.titulo,
+                    contentScale = ContentScale.Fit,
+                    modifier = Modifier.fillMaxSize()
+                )
                 Text(
                     text = juego.plataforma.uppercase(),
                     style = MaterialTheme.typography.labelSmall,
                     color = Color.White,
-                    maxLines = 1
+                    maxLines = 1,
+                    modifier = Modifier.padding(8.dp)
                 )
             }
 

@@ -1,5 +1,6 @@
 package com.example.myapplication.data.model
 
+import com.example.myapplication.data.remote.RetrofitClient
 import com.google.gson.annotations.SerializedName
 import java.util.Locale
 
@@ -19,9 +20,13 @@ data class MostrarVideojuegoDTO(
 
 // Convierte el juego de la API en el Juego que usan las tarjetas
 fun MostrarVideojuegoDTO.toJuego(): Juego = Juego(titulo, plataforma, formatearPrecio(precioCompra) ?: "—",
-    if (disponibleAlquiler) formatearPrecio(precioAlquiler) else null, idVideojuego)
+    if (disponibleAlquiler) formatearPrecio(precioAlquiler) else null, idVideojuego, urlImagen(imagen))
 
 fun formatearPrecio(precio: Double?): String? {
     if (precio == null) return null
     return String.format(Locale.forLanguageTag("es-ES"), "%.2f €", precio)
 }
+
+// "zelda.jpg" -> "http://localhost:8080/imagenes/zelda.jpg"; null si el juego no tiene imagen
+fun urlImagen(nombre: String?): String? =
+    nombre?.let { "${RetrofitClient.BASE_URL}imagenes/$it" }
