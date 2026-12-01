@@ -36,6 +36,7 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.myapplication.R
+import com.example.myapplication.components.CampoTexto
 import com.example.myapplication.components.MensajeError
 import com.example.myapplication.viewmodel.RegistroViewModel
 
@@ -71,14 +72,14 @@ fun RegistroScreen(
 
         Spacer(modifier = Modifier.height(24.dp))
 
-        CampoRegistro(uiState.nick, { viewModel.cambiarNick(it) }, stringResource(R.string.registro_nick))
-        CampoRegistro(uiState.nombre, { viewModel.cambiarNombre(it) }, stringResource(R.string.registro_nombre))
-        CampoRegistro(uiState.apellidos, { viewModel.cambiarApellidos(it) }, stringResource(R.string.registro_apellidos))
-        CampoRegistro(
+        CampoTexto(uiState.nick, { viewModel.cambiarNick(it) }, stringResource(R.string.registro_nick))
+        CampoTexto(uiState.nombre, { viewModel.cambiarNombre(it) }, stringResource(R.string.registro_nombre))
+        CampoTexto(uiState.apellidos, { viewModel.cambiarApellidos(it) }, stringResource(R.string.registro_apellidos))
+        CampoTexto(
             uiState.email, { viewModel.cambiarEmail(it) }, stringResource(R.string.login_email),
             teclado = KeyboardType.Email
         )
-        CampoRegistro(
+        CampoTexto(
             uiState.password, { viewModel.cambiarPassword(it) }, stringResource(R.string.login_password),
             teclado = KeyboardType.Password, transformacion = transformacion,
             iconoFinal = {
@@ -87,7 +88,7 @@ fun RegistroScreen(
                 }
             }
         )
-        CampoRegistro(
+        CampoTexto(
             uiState.repetirPassword, { viewModel.cambiarRepetirPassword(it) }, stringResource(R.string.registro_repetir_password),
             teclado = KeyboardType.Password, transformacion = transformacion
         )
@@ -126,27 +127,3 @@ fun RegistroScreen(
     }
 }
 
-// Un campo de texto del formulario.
-@Composable
-private fun CampoRegistro(
-    valor: String,
-    onCambio: (String) -> Unit,
-    etiqueta: String,
-    teclado: KeyboardType = KeyboardType.Text,
-    transformacion: VisualTransformation = VisualTransformation.None,
-    iconoFinal: @Composable (() -> Unit)? = null
-) {
-    OutlinedTextField(
-        value = valor,
-        onValueChange = onCambio,
-        label = { Text(etiqueta) },
-        keyboardOptions = KeyboardOptions(keyboardType = teclado),
-        visualTransformation = transformacion,
-        trailingIcon = iconoFinal,
-        singleLine = true,
-        shape = RoundedCornerShape(16.dp),
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(bottom = 12.dp)
-    )
-}
