@@ -39,6 +39,7 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.myapplication.R
+import com.example.myapplication.components.CampoTexto
 import com.example.myapplication.components.MensajeError
 import com.example.myapplication.viewmodel.LoginViewModel
 
@@ -83,33 +84,25 @@ fun LoginScreen(
 
         Spacer(modifier = Modifier.height(24.dp))
 
-        OutlinedTextField(
-            value = uiState.email,
-            onValueChange = { viewModel.cambiarEmail(it) },
-            label = { Text("Correo electronico") },
-            trailingIcon = { Icon(Icons.Filled.Email, contentDescription = null) },
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
-            singleLine = true,
-            shape = RoundedCornerShape(16.dp),
-            modifier = Modifier.fillMaxWidth()
+        CampoTexto(
+            valor = uiState.email,
+            onCambio = { viewModel.cambiarEmail(it) },
+            etiqueta = stringResource(R.string.login_email),
+            teclado = KeyboardType.Email,
+            iconoFinal = { Icon(Icons.Filled.Email, contentDescription = null) }
         )
 
-        Spacer(modifier = Modifier.height(12.dp))
-
-        OutlinedTextField(
-            value = uiState.password,
-            onValueChange = { viewModel.cambiarPassword(it) },
-            label = { Text("Contraseña") },
-            visualTransformation = if (verPassword) VisualTransformation.None else PasswordVisualTransformation(),
-            trailingIcon = {
+        CampoTexto(
+            valor = uiState.password,
+            onCambio = { viewModel.cambiarPassword(it) },
+            etiqueta = stringResource(R.string.login_password),
+            teclado = KeyboardType.Password,
+            transformacion = if (verPassword) VisualTransformation.None else PasswordVisualTransformation(),
+            iconoFinal = {
                 TextButton(onClick = { verPassword = !verPassword }) {
-                    Text(if (verPassword) "Ocultar" else "Ver")
+                    Text(stringResource(if (verPassword) R.string.login_ocultar else R.string.login_ver))
                 }
-            },
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-            singleLine = true,
-            shape = RoundedCornerShape(16.dp),
-            modifier = Modifier.fillMaxWidth()
+            }
         )
 
         Spacer(modifier = Modifier.height(8.dp))

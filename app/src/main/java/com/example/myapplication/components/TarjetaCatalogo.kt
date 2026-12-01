@@ -20,11 +20,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import com.example.myapplication.data.model.Juego
+import com.example.myapplication.R
 
 @Composable
 fun TarjetaCatalogo(juego: Juego , onClick: () -> Unit = {}) {
@@ -76,11 +78,12 @@ fun TarjetaCatalogo(juego: Juego , onClick: () -> Unit = {}) {
                     fontWeight = FontWeight.Bold,
                     color = Color(0xFFC6F432)
                 )
-                Text("COMPRA", style = MaterialTheme.typography.labelSmall)
+                Text(stringResource(R.string.tarjeta_compra), style = MaterialTheme.typography.labelSmall)
             }
 
             Text(
-                text = if (juego.precioAlquiler != null) "Alquila ${juego.precioAlquiler} / día" else "Solo compra",
+                text = if (juego.precioAlquiler != null) stringResource(R.string.tarjeta_alquiler_dia, juego.precioAlquiler)
+                else stringResource(R.string.tarjeta_solo_compra),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
