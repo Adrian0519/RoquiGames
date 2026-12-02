@@ -1,8 +1,10 @@
 package com.example.myapplication.data.remote
 
+import com.example.myapplication.data.model.CrearPedidoDTO
 import com.example.myapplication.data.model.LoginDTO
 import com.example.myapplication.data.model.LoginRespuestaDTO
 import com.example.myapplication.data.model.MostrarVideojuegoDTO
+import com.example.myapplication.data.model.PedidoRespuestaDTO
 import com.example.myapplication.data.model.PerfilUsuarioDTO
 import com.example.myapplication.data.model.RegistrarUsuarioDTO
 import retrofit2.Response
@@ -46,5 +48,8 @@ interface ApiService {
 
     @GET("api/videojuegos/{id}")
     suspend fun obtenerVideojuego(@Path("id") id: Int): Response<MostrarVideojuegoDTO>
+
+    @POST("api/cliente/pedidos")
+    suspend fun crearPedido(@Body crearPedidoDTO: CrearPedidoDTO): Response<PedidoRespuestaDTO>
 
 }

@@ -1,5 +1,6 @@
 package com.example.myapplication.screens
 
+import androidx.compose.material3.SnackbarDuration
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -19,14 +20,20 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -40,46 +47,69 @@ import com.example.myapplication.data.model.MostrarVideojuegoDTO
 import com.example.myapplication.data.model.formatearPrecio
 import com.example.myapplication.data.model.urlImagen
 import com.example.myapplication.viewmodel.DetalleViewModel
+import kotlinx.coroutines.launch
 
 @Composable
 fun DetalleScreen(
     id: Int,
     onVolver: () -> Unit,
+    onIrALogin: () -> Unit = {},
+    onIrACarrito: () -> Unit = {},
     modifier: Modifier = Modifier,
     viewModel: DetalleViewModel = viewModel()
 ) {
     val uiState by viewModel.uiState.collectAsState()
 
+    val avisos = remember { SnackbarHostState() }
+    val scope = rememberCoroutineScope()
+    val textoAnadido = stringResource(R.string.carrito_anadido)
+    val textoVer = stringResource(R.string.carrito_ver)
+
+    val alPulsar: (String) -> Unit = { tipo ->
+        if (viewModel.anadirAlCarrito(tipo)) {
+            scope.launch {
+                val resultado = avisos.showSnackbar(textoAnadido, actionLabel = textoVer, duration = SnackbarDuration.Short)
+                if (resultado == SnackbarResult.ActionPerformed) onIrACarrito()
+            }
+        } else {
+            onIrALogin()
+        }
+    }
+
     LaunchedEffect(id) {
         viewModel.cargar(id)
     }
+    Box(modifier = modifier.fillMaxSize()) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .padding(20.dp)
+        ) {
+            IconButton(onClick = onVolver) {
+                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.detalle_volver))
+            }
 
-    Column(
-        modifier = modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(20.dp)
-    ) {
-        IconButton(onClick = onVolver) {
-            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.detalle_volver))
-        }
+            MensajeError(error = uiState.error, errorRes = uiState.errorRes)
 
-        MensajeError(error = uiState.error, errorRes = uiState.errorRes)
+            if (uiState.cargando) {
+                Box(modifier = Modifier.fillMaxWidth().padding(24.dp), contentAlignment = Alignment.Center) {
+                    CircularProgressIndicator()
+                }
+            }
 
-        if (uiState.cargando) {
-            Box(modifier = Modifier.fillMaxWidth().padding(24.dp), contentAlignment = Alignment.Center) {
-                CircularProgressIndicator()
+            uiState.juego?.let { juego ->
+                ContenidoDetalle(juego, alPulsar)
             }
         }
 
-        uiState.juego?.let { juego ->
-            ContenidoDetalle(juego)
-        }
+        // Aquí sale el Snackbar, abajo del todo
+        SnackbarHost(avisos, modifier = Modifier.align(Alignment.BottomCenter))
     }
 }
 
 @Composable
-private fun ContenidoDetalle(juego: MostrarVideojuegoDTO) {
+private fun ContenidoDetalle(juego: MostrarVideojuegoDTO, alPulsar: (String) -> Unit) {
     Box(
         modifier = Modifier
             .fillMaxWidth()
@@ -119,6 +149,7 @@ private fun ContenidoDetalle(juego: MostrarVideojuegoDTO) {
             else stringResource(R.string.detalle_no_disponible),
             textoBoton = stringResource(R.string.detalle_comprar),
             activo = juego.disponibleCompra,
+            onClick = { alPulsar("COMPRA") },
             modifier = Modifier.weight(1f)
         )
         TarjetaPrecio(
@@ -128,6 +159,7 @@ private fun ContenidoDetalle(juego: MostrarVideojuegoDTO) {
             else stringResource(R.string.detalle_no_disponible),
             textoBoton = stringResource(R.string.detalle_alquilar),
             activo = juego.disponibleAlquiler,
+            onClick = { alPulsar("ALQUILER") },
             modifier = Modifier.weight(1f)
         )
     }

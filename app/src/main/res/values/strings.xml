@@ -116,4 +116,10 @@
     <string name="detalle_no_disponible">No disponible</string>
     <string name="detalle_descripcion">Descripción</string>
 
+    <!-- Carrito -->
+
+    <string name="pedido_error_sesion">Inicia sesión como cliente para hacer el pedido</string>
+    <string name="carrito_anadido">Añadido al carrito</string>
+    <string name="carrito_ver">Ver carrito</string>
+
 </resources>

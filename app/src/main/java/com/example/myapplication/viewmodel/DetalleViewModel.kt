@@ -2,7 +2,9 @@ package com.example.myapplication.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.myapplication.data.Carrito
 import com.example.myapplication.data.MensajeException
+import com.example.myapplication.data.Sesion
 import com.example.myapplication.data.model.toJuego
 import com.example.myapplication.data.repository.VideojuegosRepository
 import com.example.myapplication.viewmodel.uistate.CatalogoUIState
@@ -38,5 +40,13 @@ class DetalleViewModel : ViewModel() {
                     }
             }
         }
+
+
+    fun anadirAlCarrito(tipo: String): Boolean {
+        if (Sesion.usuario == null) return false
+        val juego = _uiState.value.juego ?: return false
+        Carrito.anadir(juego, tipo)
+        return true
+    }
 
     }
