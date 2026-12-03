@@ -29,7 +29,7 @@ fun AppNavGraph(
         composable(Routes.INICIO) {
             InicioScreen(
                 onJuegoClick = { id -> navController.navigate(Routes.detalle(id)) },
-                onVerCatalogo = { navController.navigate(Routes.CATALOGO) }
+                onVerCatalogo = { navController.irAPestana(Routes.CATALOGO) }
             )
         }
         composable(Routes.CATALOGO) {
@@ -61,8 +61,8 @@ fun AppNavGraph(
             DetalleScreen(
                 id = id,
                 onVolver = { navController.popBackStack() },
-                onIrALogin = { navController.navigate(Routes.PERFIL) },
-                onIrACarrito = { navController.navigate(Routes.CARRITO) }
+                onIrALogin = { navController.irAPestana(Routes.PERFIL)},
+                onIrACarrito = { navController.irAPestana(Routes.CARRITO) }
             )
         }
 

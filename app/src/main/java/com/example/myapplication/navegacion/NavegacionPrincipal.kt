@@ -38,13 +38,7 @@ fun NavegacionPrincipal() {
                 pestanas.forEach { pestana ->
                     NavigationBarItem(
                         selected = rutaActual == pestana.ruta,
-                        onClick = {
-                            navController.navigate(pestana.ruta) {
-                                popUpTo(navController.graph.findStartDestination().id) { saveState = true }
-                                launchSingleTop = true
-                                restoreState = true
-                            }
-                        },
+                        onClick = { navController.irAPestana(pestana.ruta) },
                         icon = { Icon(pestana.icono, contentDescription = pestana.titulo) },
                         label = { Text(pestana.titulo) }
                     )

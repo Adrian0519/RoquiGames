@@ -131,6 +131,6 @@
     <string name="carrito_confirmar">Confirmar pedido</string>
     <string name="pedido_hecho_titulo">¡Pedido realizado!</string>
     <string name="pedido_hecho_numero">Pedido nº %1$d</string>
-    <string name="pedido_seguir">Seguir comprando</string>
+    <string name="pedido_aceptar">Aceptar</string>
 
 </resources>
