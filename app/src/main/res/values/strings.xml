@@ -121,5 +121,16 @@
     <string name="pedido_error_sesion">Inicia sesión como cliente para hacer el pedido</string>
     <string name="carrito_anadido">Añadido al carrito</string>
     <string name="carrito_ver">Ver carrito</string>
+    <string name="carrito_vacio">Tu carrito está vacío</string>
+    <string name="carrito_vacio_sub">Añade juegos desde el catálogo o la ficha de cada juego.</string>
+    <string name="carrito_compra">Compra</string>
+    <string name="carrito_alquiler">Alquiler</string>
+    <string name="carrito_dias">%1$d días</string>
+    <string name="carrito_quitar">Quitar</string>
+    <string name="carrito_total">Total</string>
+    <string name="carrito_confirmar">Confirmar pedido</string>
+    <string name="pedido_hecho_titulo">¡Pedido realizado!</string>
+    <string name="pedido_hecho_numero">Pedido nº %1$d</string>
+    <string name="pedido_seguir">Seguir comprando</string>
 
 </resources>

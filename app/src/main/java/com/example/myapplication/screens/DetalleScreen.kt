@@ -102,8 +102,6 @@ fun DetalleScreen(
                 ContenidoDetalle(juego, alPulsar)
             }
         }
-
-        // Aquí sale el Snackbar, abajo del todo
         SnackbarHost(avisos, modifier = Modifier.align(Alignment.BottomCenter))
     }
 }

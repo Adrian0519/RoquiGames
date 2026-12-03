@@ -58,7 +58,12 @@ fun AppNavGraph(
             arguments = listOf(navArgument("id") { type = NavType.IntType })
         ) { entrada ->
             val id = entrada.arguments?.getInt("id") ?: 0
-            DetalleScreen(id = id, onVolver = { navController.popBackStack() })
+            DetalleScreen(
+                id = id,
+                onVolver = { navController.popBackStack() },
+                onIrALogin = { navController.navigate(Routes.PERFIL) },
+                onIrACarrito = { navController.navigate(Routes.CARRITO) }
+            )
         }
 
 

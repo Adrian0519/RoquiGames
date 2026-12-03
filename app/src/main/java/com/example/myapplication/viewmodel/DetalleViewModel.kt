@@ -25,21 +25,21 @@ class DetalleViewModel : ViewModel() {
 
 
     fun cargar(id: Int) {
-            viewModelScope.launch {
-                _uiState.update { it.copy(cargando = true, error = null, errorRes = null) }
+        viewModelScope.launch {
+            _uiState.update { it.copy(cargando = true, error = null, errorRes = null) }
 
-                repository.obtener(id)
-                    .onSuccess { juego ->
-                        _uiState.update { it.copy(cargando = false, juego = juego) }
-                    }.onFailure { e ->
-                        if (e is MensajeException) {
-                            _uiState.update { it.copy(cargando = false, errorRes = e.mensaje) }
-                        } else {
-                            _uiState.update { it.copy(cargando = false, error = e.message) }
-                        }
+            repository.obtener(id)
+                .onSuccess { juego ->
+                    _uiState.update { it.copy(cargando = false, juego = juego) }
+                }.onFailure { e ->
+                    if (e is MensajeException) {
+                        _uiState.update { it.copy(cargando = false, errorRes = e.mensaje) }
+                    } else {
+                        _uiState.update { it.copy(cargando = false, error = e.message) }
                     }
-            }
+                }
         }
+    }
 
 
     fun anadirAlCarrito(tipo: String): Boolean {
@@ -48,5 +48,4 @@ class DetalleViewModel : ViewModel() {
         Carrito.anadir(juego, tipo)
         return true
     }
-
-    }
+}
