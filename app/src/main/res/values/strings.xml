@@ -27,6 +27,7 @@
     <string name="tarjeta_compra">COMPRA</string>
     <string name="tarjeta_alquiler_dia">Alquila %1$s / día</string>
     <string name="tarjeta_solo_compra">Solo compra</string>
+    <string name="tarjeta_agotado">AGOTADO</string>
 
     <!-- Catálogo -->
 
@@ -115,6 +116,7 @@
     <string name="detalle_alquilar">Alquilar</string>
     <string name="detalle_no_disponible">No disponible</string>
     <string name="detalle_descripcion">Descripción</string>
+    <string name="detalle_agotado">Agotado</string>
 
     <!-- Carrito -->
 

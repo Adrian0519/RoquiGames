@@ -15,12 +15,13 @@ data class MostrarVideojuegoDTO(
     @SerializedName("disponible_compra") val disponibleCompra: Boolean,
     @SerializedName("disponible_alquiler") val disponibleAlquiler: Boolean,
     val generos: List<String>,
-    val imagen: String?
+    val imagen: String?,
+    val existencias: Int = 0
 )
 
 // Convierte el juego de la API en el Juego que usan las tarjetas
 fun MostrarVideojuegoDTO.toJuego(): Juego = Juego(titulo, plataforma, formatearPrecio(precioCompra) ?: "—",
-    if (disponibleAlquiler) formatearPrecio(precioAlquiler) else null, idVideojuego, urlImagen(imagen))
+    if (disponibleAlquiler) formatearPrecio(precioAlquiler) else null, idVideojuego, urlImagen(imagen), existencias == 0)
 
 fun formatearPrecio(precio: Double?): String? {
     if (precio == null) return null

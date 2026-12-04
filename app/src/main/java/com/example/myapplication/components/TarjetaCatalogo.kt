@@ -50,8 +50,25 @@ fun TarjetaCatalogo(juego: Juego , onClick: () -> Unit = {}) {
                     text = juego.plataforma.uppercase(),
                     style = MaterialTheme.typography.labelSmall,
                     color = Color.White,
-                    maxLines = 1
+                    maxLines = 1,
+                    modifier = Modifier.padding(8.dp)
                 )
+
+                // Etiqueta abajo a la derecha si no quedan ejemplares
+                if (juego.agotado) {
+                    Text(
+                        text = stringResource(R.string.tarjeta_agotado),
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onError,
+                        modifier = Modifier
+                            .align(Alignment.BottomEnd)
+                            .padding(8.dp)
+                            .background(MaterialTheme.colorScheme.error, RoundedCornerShape(6.dp))
+                            .padding(horizontal = 6.dp, vertical = 2.dp)
+                    )
+                }
+            }
             }
 
             Spacer(modifier = Modifier.height(8.dp))
@@ -89,4 +106,3 @@ fun TarjetaCatalogo(juego: Juego , onClick: () -> Unit = {}) {
             )
         }
     }
-}

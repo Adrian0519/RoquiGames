@@ -7,5 +7,6 @@ data class Juego(
     val precioCompra: String,
     val precioAlquiler: String?,
     val id: Int = 0,
-    val imagen: String? = null
+    val imagen: String? = null,
+    val agotado: Boolean = false
 )

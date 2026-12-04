@@ -108,6 +108,7 @@ fun DetalleScreen(
 
 @Composable
 private fun ContenidoDetalle(juego: MostrarVideojuegoDTO, alPulsar: (String) -> Unit) {
+    val hayExistencias = juego.existencias > 0
     Box(
         modifier = Modifier
             .fillMaxWidth()
@@ -143,20 +144,25 @@ private fun ContenidoDetalle(juego: MostrarVideojuegoDTO, alPulsar: (String) -> 
     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         TarjetaPrecio(
             etiqueta = stringResource(R.string.detalle_compra),
-            precio = if (juego.disponibleCompra) formatearPrecio(juego.precioCompra) ?: "—"
-            else stringResource(R.string.detalle_no_disponible),
+            precio = when {
+                !juego.disponibleCompra -> stringResource(R.string.detalle_no_disponible)
+                !hayExistencias -> stringResource(R.string.detalle_agotado)
+                else -> formatearPrecio(juego.precioCompra) ?: "—"
+            },
             textoBoton = stringResource(R.string.detalle_comprar),
-            activo = juego.disponibleCompra,
+            activo = juego.disponibleCompra && hayExistencias,
             onClick = { alPulsar("COMPRA") },
             modifier = Modifier.weight(1f)
         )
         TarjetaPrecio(
             etiqueta = stringResource(R.string.detalle_alquiler),
-            precio = if (juego.disponibleAlquiler)
-                stringResource(R.string.detalle_precio_dia, formatearPrecio(juego.precioAlquiler) ?: "—")
-            else stringResource(R.string.detalle_no_disponible),
+            precio = when {
+                !juego.disponibleAlquiler -> stringResource(R.string.detalle_no_disponible)
+                !hayExistencias -> stringResource(R.string.detalle_agotado)
+                else -> stringResource(R.string.detalle_precio_dia, formatearPrecio(juego.precioAlquiler) ?: "—")
+            },
             textoBoton = stringResource(R.string.detalle_alquilar),
-            activo = juego.disponibleAlquiler,
+            activo = juego.disponibleAlquiler && hayExistencias,
             onClick = { alPulsar("ALQUILER") },
             modifier = Modifier.weight(1f)
         )
