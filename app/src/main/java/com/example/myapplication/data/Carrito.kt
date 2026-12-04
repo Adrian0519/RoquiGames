@@ -1,18 +1,63 @@
 package com.example.myapplication.data
 
+import android.content.Context
 import androidx.compose.runtime.mutableStateListOf
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.stringPreferencesKey
 import com.example.myapplication.data.model.LineaCarrito
 import com.example.myapplication.data.model.LineaPedidoDTO
 import com.example.myapplication.data.model.MostrarVideojuegoDTO
 import com.example.myapplication.data.model.urlImagen
+import com.google.gson.Gson
+import com.google.gson.reflect.TypeToken
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import androidx.datastore.preferences.core.Preferences
 
-// Carrito compartido: la ficha añade y la pantalla del carrito enseña (igual que Sesion)
+
 object Carrito {
 
-    // Lista "observable": si cambia, Compose repinta las pantallas que la usan
     val lineas = mutableStateListOf<LineaCarrito>()
 
     private var siguienteId = 1
+
+    private var almacen: DataStore<Preferences>? = null
+
+    // Hilo aparte para leer y escribir en el móvil sin bloquear la pantalla
+    private val scope = CoroutineScope(Dispatchers.IO)
+
+    // Nombre con el que se guarda el carrito dentro del Almacen
+    private val CLAVE = stringPreferencesKey("carrito")
+
+    fun iniciar(context: Context) {
+        if (almacen != null) return
+        val cajon = context.applicationContext.almacen
+        almacen = cajon
+
+        scope.launch {
+            val json = cajon.data.first()[CLAVE] ?: return@launch
+            val tipo = object : TypeToken<List<LineaCarrito>>() {}.type
+            val guardadas: List<LineaCarrito> = Gson().fromJson(json, tipo)
+
+            withContext(Dispatchers.Main) {
+                lineas.clear()
+                lineas.addAll(guardadas)
+                siguienteId = (guardadas.maxOfOrNull { it.idLinea } ?: 0) + 1
+            }
+        }
+    }
+
+    private fun guardar() {
+        val cajon = almacen ?: return
+        val json = Gson().toJson(lineas.toList())
+        scope.launch {
+            cajon.edit { it[CLAVE] = json }
+        }
+    }
 
     fun anadir(juego: MostrarVideojuegoDTO, tipo: String) {
         val precio = if (tipo == "ALQUILER") juego.precioAlquiler else juego.precioCompra
@@ -29,18 +74,20 @@ object Carrito {
                 precio = precio
             )
         )
+        guardar()
     }
 
     fun quitar(idLinea: Int) {
         lineas.removeAll { it.idLinea == idLinea }
+        guardar()
     }
 
-    // Mínimo 1 día
     fun cambiarDias(idLinea: Int, dias: Int) {
         if (dias < 1) return
         val posicion = lineas.indexOfFirst { it.idLinea == idLinea }
         if (posicion >= 0) {
             lineas[posicion] = lineas[posicion].copy(dias = dias)
+            guardar()
         }
     }
 
@@ -59,5 +106,6 @@ object Carrito {
     fun vaciar() {
         lineas.clear()
         siguienteId = 1
+        guardar()
     }
 }

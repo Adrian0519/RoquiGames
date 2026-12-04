@@ -42,7 +42,8 @@ class LoginViewModel : ViewModel() {
             repository.login(estado.email.trim(), estado.password)
                 .onSuccess { usuario ->
                     Sesion.iniciar(usuario)
-                    _uiState.update { it.copy(cargando = false, usuario = usuario) }
+                    // Formulario limpio para la próxima vez que salga el login
+                    _uiState.value = LoginUIState()
                 }
                 .onFailure { e ->
                     if (e is MensajeException) {

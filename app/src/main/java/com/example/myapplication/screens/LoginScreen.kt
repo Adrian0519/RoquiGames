@@ -138,9 +138,5 @@ fun LoginScreen(
             }
         }
 
-        uiState.usuario?.let { usuario ->
-            Spacer(modifier = Modifier.height(16.dp))
-            Text("¡Hola, ${usuario.nick}! Rol: ${usuario.rol}", color = MaterialTheme.colorScheme.primary)
-        }
     }
 }
