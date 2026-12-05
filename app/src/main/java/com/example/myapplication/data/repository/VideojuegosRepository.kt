@@ -2,8 +2,15 @@ package com.example.myapplication.data.repository
 
 import com.example.myapplication.R
 import com.example.myapplication.data.MensajeException
+import com.example.myapplication.data.model.CrearPedidoDTO
+import com.example.myapplication.data.model.CrearVideojuegoDTO
+import com.example.myapplication.data.model.ErrorDTO
+import com.example.myapplication.data.model.Juego
+import com.example.myapplication.data.model.LineaPedidoDTO
 import com.example.myapplication.data.model.MostrarVideojuegoDTO
+import com.example.myapplication.data.model.PedidoRespuestaDTO
 import com.example.myapplication.data.remote.RetrofitClient
+import com.google.gson.Gson
 
 class VideojuegosRepository {
 
@@ -65,7 +72,7 @@ class VideojuegosRepository {
         }
     }
 
-    suspend fun obtener(id : Int): Result<MostrarVideojuegoDTO> {
+    suspend fun obtener(id: Int): Result<MostrarVideojuegoDTO> {
         return try {
             val respuesta = api.obtenerVideojuego(id)
 
@@ -78,6 +85,38 @@ class VideojuegosRepository {
             }
         } catch (e: Exception) {
             Result.failure(MensajeException(R.string.error_conexion))
+        }
+    }
+
+    suspend fun crear(juego: CrearVideojuegoDTO): Result<MostrarVideojuegoDTO> {
+        return try {
+            val respuesta = api.crearVideojuego(juego)
+
+            if (respuesta.isSuccessful && respuesta.body() != null) {
+                Result.success(respuesta.body()!!)
+            } else if (respuesta.code() == 401 || respuesta.code() == 403) {
+                // Sin token, token caducado o el usuario no es personal de la tienda
+                Result.failure(MensajeException(R.string.gestion_error_permiso))
+            } else if (respuesta.code() >= 500) {
+                Result.failure(MensajeException(R.string.error_servidor))
+            } else {
+                val mensajeApi = leerError(respuesta.errorBody()?.string())
+                if (mensajeApi != null) {
+                    Result.failure(Exception(mensajeApi))
+                } else {
+                    Result.failure(MensajeException(R.string.error_generico))
+                }
+            }
+        } catch (e: Exception) {
+            Result.failure(MensajeException(R.string.error_conexion))
+        }
+    }
+    private fun leerError(cuerpo: String?): String? {
+        if (cuerpo.isNullOrBlank()) return null
+        return try {
+            Gson().fromJson(cuerpo, ErrorDTO::class.java)?.error
+        } catch (e: Exception) {
+            null
         }
     }
 }

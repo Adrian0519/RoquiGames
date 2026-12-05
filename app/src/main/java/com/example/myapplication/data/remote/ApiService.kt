@@ -1,6 +1,7 @@
 package com.example.myapplication.data.remote
 
 import com.example.myapplication.data.model.CrearPedidoDTO
+import com.example.myapplication.data.model.CrearVideojuegoDTO
 import com.example.myapplication.data.model.LoginDTO
 import com.example.myapplication.data.model.LoginRespuestaDTO
 import com.example.myapplication.data.model.MostrarVideojuegoDTO
@@ -51,5 +52,8 @@ interface ApiService {
 
     @POST("api/cliente/pedidos")
     suspend fun crearPedido(@Body crearPedidoDTO: CrearPedidoDTO): Response<PedidoRespuestaDTO>
+
+    @POST("api/tienda/videojuegos")
+    suspend fun crearVideojuego(@Body crearVideojuegoDTO: CrearVideojuegoDTO): Response<MostrarVideojuegoDTO>
 
 }

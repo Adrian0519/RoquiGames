@@ -74,6 +74,15 @@
     <string name="perfil_hola">Hola, %1$s</string>
     <string name="perfil_rol">Rol: %1$s</string>
     <string name="perfil_cerrar_sesion">Cerrar sesión</string>
+    <string name="perfil_gestion">Gestión de la tienda</string>
+    <string name="perfil_crear_juego">Crear juego</string>
+    <string name="perfil_anadir_ejemplares">Añadir ejemplares</string>
+    <string name="perfil_administracion">Administración</string>
+    <string name="perfil_usuarios">Usuarios</string>
+    <string name="perfil_crear_empleado">Crear empleado</string>
+    <string name="gestion_error_permiso">Necesitas una cuenta de empleado para hacer esto</string>
+    <string name="crear_error_vacios">Rellena código, título, plataforma y al menos un género</string>
+    <string name="crear_error_precios">Pon precio a lo que marques como disponible (compra o alquiler)</string>
 
     <!-- Carrito -->
 
@@ -134,5 +143,20 @@
     <string name="pedido_hecho_titulo">¡Pedido realizado!</string>
     <string name="pedido_hecho_numero">Pedido nº %1$d</string>
     <string name="pedido_aceptar">Aceptar</string>
+
+    <!-- Crear juego -->
+
+    <string name="crear_titulo">Crear juego</string>
+    <string name="crear_codigo">Código de producto (ej. N64-MARIO-001)</string>
+    <string name="crear_nombre">Título</string>
+    <string name="crear_descripcion">Descripción (opcional)</string>
+    <string name="crear_anio">Año de lanzamiento (opcional)</string>
+    <string name="crear_plataforma">Plataforma</string>
+    <string name="crear_generos">Géneros</string>
+    <string name="crear_se_vende">Se vende</string>
+    <string name="crear_se_alquila">Se alquila</string>
+    <string name="crear_precio_compra">Precio de compra (€)</string>
+    <string name="crear_precio_alquiler">Precio de alquiler por día (€)</string>
+    <string name="crear_boton">Crear juego</string>
 
 </resources>
