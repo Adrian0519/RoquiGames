@@ -158,5 +158,7 @@
     <string name="crear_precio_compra">Precio de compra (€)</string>
     <string name="crear_precio_alquiler">Precio de alquiler por día (€)</string>
     <string name="crear_boton">Crear juego</string>
+    <string name="crear_elegir_portada">Elegir portada</string>
+    <string name="crear_portada_elegida">Portada seleccionada</string>
 
 </resources>

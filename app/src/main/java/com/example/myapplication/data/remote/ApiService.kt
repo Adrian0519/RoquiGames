@@ -8,10 +8,13 @@ import com.example.myapplication.data.model.MostrarVideojuegoDTO
 import com.example.myapplication.data.model.PedidoRespuestaDTO
 import com.example.myapplication.data.model.PerfilUsuarioDTO
 import com.example.myapplication.data.model.RegistrarUsuarioDTO
+import okhttp3.MultipartBody
 import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.GET
+import retrofit2.http.Multipart
 import retrofit2.http.POST
+import retrofit2.http.Part
 import retrofit2.http.Path
 import retrofit2.http.Query
 
@@ -56,4 +59,10 @@ interface ApiService {
     @POST("api/tienda/videojuegos")
     suspend fun crearVideojuego(@Body crearVideojuegoDTO: CrearVideojuegoDTO): Response<MostrarVideojuegoDTO>
 
+    @Multipart
+    @POST("api/tienda/videojuegos/{id}/imagen")
+    suspend fun subirImagen(
+        @Path("id") id: Int,
+        @Part imagen: MultipartBody.Part
+    ): Response<Unit>
 }

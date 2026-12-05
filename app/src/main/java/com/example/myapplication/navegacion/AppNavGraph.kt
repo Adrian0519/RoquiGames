@@ -10,6 +10,7 @@ import androidx.navigation.navArgument
 import com.example.myapplication.data.Sesion
 import com.example.myapplication.screens.CarritoScreen
 import com.example.myapplication.screens.CatalogoScreen
+import com.example.myapplication.screens.CrearJuegoScreen
 import com.example.myapplication.screens.DetalleScreen
 import com.example.myapplication.screens.InicioScreen
 import com.example.myapplication.screens.LoginScreen
@@ -42,7 +43,9 @@ fun AppNavGraph(
                     onIrARegistro = { navController.navigate(Routes.REGISTRO) }
                 )
             } else {
-                PerfilScreen()
+                PerfilScreen(
+                    onCrearJuego = { navController.navigate(Routes.CREAR_JUEGO) }
+                )
             }
         }
 
@@ -51,6 +54,10 @@ fun AppNavGraph(
                 onIrALogin = { navController.popBackStack() },
                 onRegistrado = { navController.popBackStack() }
             )
+        }
+
+        composable(Routes.CREAR_JUEGO) {
+            CrearJuegoScreen(onVolver = { navController.popBackStack() })
         }
 
         composable(

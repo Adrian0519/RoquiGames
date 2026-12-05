@@ -52,6 +52,10 @@ class CrearJuegoViewModel : ViewModel() {
     fun cambiarDisponibleCompra(valor: Boolean) = _uiState.update { it.copy(disponibleCompra = valor) }
     fun cambiarDisponibleAlquiler(valor: Boolean) = _uiState.update { it.copy(disponibleAlquiler = valor) }
 
+    fun elegirImagen(bytes: ByteArray, tipo: String) {
+        _uiState.update { it.copy(imagenBytes = bytes, imagenTipo = tipo) }
+    }
+
     fun crear() {
         val estado = _uiState.value
 
@@ -84,7 +88,13 @@ class CrearJuegoViewModel : ViewModel() {
         viewModelScope.launch {
             _uiState.update { it.copy(cargando = true, error = null, errorRes = null) }
             repository.crear(juego)
-                .onSuccess { _uiState.update { it.copy(cargando = false, creado = true) } }
+                .onSuccess { juegoCreado ->
+                    val actual = _uiState.value
+                    if (actual.imagenBytes != null && actual.imagenTipo != null) {
+                        repository.subirImagen(juegoCreado.idVideojuego, actual.imagenBytes, actual.imagenTipo)
+                    }
+                    _uiState.update { it.copy(cargando = false, creado = true) }
+                }
                 .onFailure { e ->
                     if (e is MensajeException) {
                         _uiState.update { it.copy(cargando = false, errorRes = e.mensaje) }

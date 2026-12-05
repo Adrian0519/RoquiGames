@@ -11,6 +11,9 @@ import com.example.myapplication.data.model.MostrarVideojuegoDTO
 import com.example.myapplication.data.model.PedidoRespuestaDTO
 import com.example.myapplication.data.remote.RetrofitClient
 import com.google.gson.Gson
+import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.MultipartBody
+import okhttp3.RequestBody.Companion.toRequestBody
 
 class VideojuegosRepository {
 
@@ -111,12 +114,38 @@ class VideojuegosRepository {
             Result.failure(MensajeException(R.string.error_conexion))
         }
     }
+
     private fun leerError(cuerpo: String?): String? {
         if (cuerpo.isNullOrBlank()) return null
         return try {
             Gson().fromJson(cuerpo, ErrorDTO::class.java)?.error
         } catch (e: Exception) {
             null
+        }
+    }
+
+    suspend fun subirImagen(id: Int, bytes: ByteArray, tipo: String): Result<Unit> {
+        return try {
+            val cuerpo = bytes.toRequestBody(tipo.toMediaType())
+            val parte = MultipartBody.Part.createFormData("imagen", "portada.jpg", cuerpo)
+            val respuesta = api.subirImagen(id, parte)
+
+            if (respuesta.isSuccessful) {
+                Result.success(Unit)
+            } else if (respuesta.code() == 401 || respuesta.code() == 403) {
+                Result.failure(MensajeException(R.string.gestion_error_permiso))
+            } else if (respuesta.code() >= 500) {
+                Result.failure(MensajeException(R.string.error_servidor))
+            } else {
+                val mensajeApi = leerError(respuesta.errorBody()?.string())
+                if (mensajeApi != null) {
+                    Result.failure(Exception(mensajeApi))
+                } else {
+                    Result.failure(MensajeException(R.string.error_generico))
+                }
+            }
+        } catch (e: Exception) {
+            Result.failure(MensajeException(R.string.error_conexion))
         }
     }
 }

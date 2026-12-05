@@ -7,5 +7,6 @@ object Routes {
     const val PERFIL = "perfil"
     const val REGISTRO = "registro"
     const val DETALLE = "detalle/{id}"
+    const val CREAR_JUEGO = "crear_juego"
     fun detalle(id: Int) = "detalle/$id"
 }

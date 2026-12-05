@@ -17,6 +17,8 @@ data class CrearJuegoUIState(
     val generos: List<String> = emptyList(),
     val cargando: Boolean = false,
     val error: String? = null,
+    val imagenBytes: ByteArray? = null,
+    val imagenTipo: String? = null,
     @StringRes val errorRes: Int? = null,
     val creado: Boolean = false
 )
