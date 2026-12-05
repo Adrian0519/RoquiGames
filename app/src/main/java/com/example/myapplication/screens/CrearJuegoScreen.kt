@@ -40,10 +40,12 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.myapplication.R
+import com.example.myapplication.components.BotonEnviar
 import com.example.myapplication.components.CampoTexto
 import com.example.myapplication.components.ChipsSeleccion
 import com.example.myapplication.components.MensajeError
 import com.example.myapplication.viewmodel.CrearJuegoViewModel
+import com.example.myapplication.components.Interruptor
 
 @Composable
 fun CrearJuegoScreen(
@@ -168,28 +170,7 @@ fun CrearJuegoScreen(
         Spacer(modifier = Modifier.height(8.dp))
         MensajeError(error = uiState.error, errorRes = uiState.errorRes)
 
-        Button(
-            onClick = { viewModel.crear() },
-            enabled = !uiState.cargando,
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            if (uiState.cargando) {
-                CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
-            } else {
-                Text(stringResource(R.string.crear_boton))
-            }
-        }
+        BotonEnviar(stringResource(R.string.crear_boton), uiState.cargando, { viewModel.crear() })
     }
 }
 
-@Composable
-private fun Interruptor(texto: String, activo: Boolean, onCambio: (Boolean) -> Unit) {
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier.padding(vertical = 4.dp)
-    ) {
-        Switch(checked = activo, onCheckedChange = onCambio)
-        Spacer(modifier = Modifier.width(12.dp))
-        Text(texto)
-    }
-}

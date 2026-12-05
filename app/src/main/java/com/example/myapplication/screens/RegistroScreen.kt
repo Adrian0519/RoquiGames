@@ -36,6 +36,7 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.myapplication.R
+import com.example.myapplication.components.BotonEnviar
 import com.example.myapplication.components.CampoTexto
 import com.example.myapplication.components.MensajeError
 import com.example.myapplication.viewmodel.RegistroViewModel
@@ -97,20 +98,7 @@ fun RegistroScreen(
 
         Spacer(modifier = Modifier.height(20.dp))
 
-        Button(
-            onClick = { viewModel.registrar() },
-            enabled = !uiState.cargando,
-            shape = RoundedCornerShape(16.dp),
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(52.dp)
-        ) {
-            if (uiState.cargando) {
-                CircularProgressIndicator(modifier = Modifier.size(22.dp), strokeWidth = 2.dp)
-            } else {
-                Text(stringResource(R.string.registro_boton), fontWeight = FontWeight.Bold)
-            }
-        }
+        BotonEnviar(stringResource(R.string.registro_boton), uiState.cargando, { viewModel.registrar() })
 
         Spacer(modifier = Modifier.height(8.dp))
 

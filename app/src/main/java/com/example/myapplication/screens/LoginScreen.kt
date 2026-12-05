@@ -39,6 +39,7 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.myapplication.R
+import com.example.myapplication.components.BotonEnviar
 import com.example.myapplication.components.CampoTexto
 import com.example.myapplication.components.MensajeError
 import com.example.myapplication.viewmodel.LoginViewModel
@@ -110,21 +111,7 @@ fun LoginScreen(
 
         Spacer(modifier = Modifier.height(20.dp))
 
-        Button(
-            onClick = { viewModel.iniciarSesion() },
-            enabled = !uiState.cargando,
-            shape = RoundedCornerShape(16.dp),
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(52.dp)
-        ) {
-            if (uiState.cargando) {
-                CircularProgressIndicator(modifier = Modifier.size(22.dp), strokeWidth = 2.dp)
-            } else {
-                Text("Iniciar sesión", fontWeight = FontWeight.Bold)
-            }
-        }
-
+        BotonEnviar(stringResource(R.string.login_boton), uiState.cargando, { viewModel.iniciarSesion() })
         Spacer(modifier = Modifier.height(8.dp))
 
         Row(

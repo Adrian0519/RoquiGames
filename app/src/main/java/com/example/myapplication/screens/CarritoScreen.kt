@@ -29,6 +29,7 @@ import com.example.myapplication.viewmodel.CarritoViewModel
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
+import com.example.myapplication.components.BotonEnviar
 import com.example.myapplication.components.MensajeError
 import com.example.myapplication.data.model.PedidoRespuestaDTO
 import com.example.myapplication.data.model.formatearPrecio
@@ -59,7 +60,6 @@ fun CarritoScreen(
         if (pedido != null) {
             ResumenPedido(pedido = pedido, onAceptar = { viewModel.cerrarResumen() })
         } else if (lineas.isEmpty()) {
-            // Caso 2: carrito vacío
             Text(
                 stringResource(R.string.carrito_vacio),
                 style = MaterialTheme.typography.titleMedium
@@ -107,17 +107,7 @@ fun CarritoScreen(
 
             Spacer(modifier = Modifier.height(12.dp))
 
-            Button(
-                onClick = { viewModel.confirmar() },
-                enabled = !uiState.cargando,
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                if (uiState.cargando) {
-                    CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
-                } else {
-                    Text(stringResource(R.string.carrito_confirmar))
-                }
-            }
+            BotonEnviar(stringResource(R.string.carrito_confirmar), uiState.cargando, { viewModel.confirmar() })
         }
     }
 }
