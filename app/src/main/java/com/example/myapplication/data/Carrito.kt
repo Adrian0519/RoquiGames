@@ -30,16 +30,23 @@ object Carrito {
     // Hilo aparte para leer y escribir en el móvil sin bloquear la pantalla
     private val scope = CoroutineScope(Dispatchers.IO)
 
-    // Nombre con el que se guarda el carrito dentro del Almacen
-    private val CLAVE = stringPreferencesKey("carrito")
+    // Clave del usuario que ha iniciado sesión: "carrito_1", "carrito_2"... (null si no hay nadie)
+    private var clave: Preferences.Key<String>? = null
 
     fun iniciar(context: Context) {
         if (almacen != null) return
-        val cajon = context.applicationContext.almacen
-        almacen = cajon
+        almacen = context.applicationContext.almacen
+    }
+
+    fun cargarDe(idUsuario: Int) {
+        val cajon = almacen ?: return
+        val claveUsuario = stringPreferencesKey("carrito_$idUsuario")
+        clave = claveUsuario
+        lineas.clear()
+        siguienteId = 1
 
         scope.launch {
-            val json = cajon.data.first()[CLAVE] ?: return@launch
+            val json = cajon.data.first()[claveUsuario] ?: return@launch
             val tipo = object : TypeToken<List<LineaCarrito>>() {}.type
             val guardadas: List<LineaCarrito> = Gson().fromJson(json, tipo)
 
@@ -51,11 +58,18 @@ object Carrito {
         }
     }
 
+    fun olvidar() {
+        clave = null
+        lineas.clear()
+        siguienteId = 1
+    }
+
     private fun guardar() {
         val cajon = almacen ?: return
+        val claveUsuario = clave ?: return
         val json = Gson().toJson(lineas.toList())
         scope.launch {
-            cajon.edit { it[CLAVE] = json }
+            cajon.edit { it[claveUsuario] = json }
         }
     }
 

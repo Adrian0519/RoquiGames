@@ -13,12 +13,14 @@ object Sesion {
     val token: String?
         get() = usuario?.token
 
-    fun iniciar(usuarioLogueado: LoginRespuestaDTO) {
-        usuario = usuarioLogueado
+    fun iniciar(datos: LoginRespuestaDTO) {
+        usuario = datos
+        Carrito.cargarDe(datos.idUsuario)
     }
 
     fun cerrar() {
         usuario = null
+        Carrito.olvidar()
     }
 
     val esCliente: Boolean
