@@ -43,6 +43,7 @@ import com.example.myapplication.R
 import com.example.myapplication.components.ChipsGeneros
 import com.example.myapplication.components.MensajeError
 import com.example.myapplication.components.TarjetaPrecio
+import com.example.myapplication.data.Sesion
 import com.example.myapplication.data.model.MostrarVideojuegoDTO
 import com.example.myapplication.data.model.formatearPrecio
 import com.example.myapplication.data.model.urlImagen
@@ -151,6 +152,7 @@ private fun ContenidoDetalle(juego: MostrarVideojuegoDTO, alPulsar: (String) -> 
             },
             textoBoton = stringResource(R.string.detalle_comprar),
             activo = juego.disponibleCompra && hayExistencias,
+            mostrarBoton = !Sesion.esPersonal,
             onClick = { alPulsar("COMPRA") },
             modifier = Modifier.weight(1f)
         )
@@ -163,6 +165,7 @@ private fun ContenidoDetalle(juego: MostrarVideojuegoDTO, alPulsar: (String) -> 
             },
             textoBoton = stringResource(R.string.detalle_alquilar),
             activo = juego.disponibleAlquiler && hayExistencias,
+            mostrarBoton = !Sesion.esPersonal,
             onClick = { alPulsar("ALQUILER") },
             modifier = Modifier.weight(1f)
         )

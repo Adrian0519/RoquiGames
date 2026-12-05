@@ -17,6 +17,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.example.myapplication.data.Sesion
 
 data class Pestana(val ruta: String, val titulo: String, val icono: ImageVector)
 
@@ -31,11 +32,16 @@ val pestanas = listOf(
 fun NavegacionPrincipal() {
     val navController = rememberNavController()
     val rutaActual = navController.currentBackStackEntryAsState().value?.destination?.route
+    val pestanasVisibles = if (Sesion.esPersonal) {
+        pestanas.filter { it.ruta != Routes.CARRITO }
+    } else {
+        pestanas
+    }
 
     Scaffold(
         bottomBar = {
             NavigationBar {
-                pestanas.forEach { pestana ->
+                pestanasVisibles.forEach { pestana ->
                     NavigationBarItem(
                         selected = rutaActual == pestana.ruta,
                         onClick = { navController.irAPestana(pestana.ruta) },

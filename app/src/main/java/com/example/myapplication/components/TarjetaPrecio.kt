@@ -21,6 +21,7 @@ fun TarjetaPrecio(
     precio: String,
     textoBoton: String,
     activo: Boolean,
+    mostrarBoton: Boolean = true,
     onClick: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
@@ -30,8 +31,10 @@ fun TarjetaPrecio(
             Spacer(modifier = Modifier.height(4.dp))
             Text(precio, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
             Spacer(modifier = Modifier.height(12.dp))
-            Button(onClick = onClick, enabled = activo, modifier = Modifier.fillMaxWidth()) {
-                Text(textoBoton)
+            if (mostrarBoton) {
+                Button(onClick = onClick, enabled = activo, modifier = Modifier.fillMaxWidth()) {
+                    Text(textoBoton)
+                }
             }
         }
     }

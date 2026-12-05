@@ -20,4 +20,12 @@ object Sesion {
     fun cerrar() {
         usuario = null
     }
+
+    val esCliente: Boolean
+        get() = usuario?.rol == "CLIENTE"
+
+    val esPersonal: Boolean
+        get() = usuario?.rol == "EMPLEADO" || usuario?.rol == "ADMIN"
+    val esAdmin: Boolean
+        get() = usuario?.rol == "ADMIN"
 }
