@@ -1,5 +1,6 @@
 package com.example.myapplication.viewmodel
 
+import android.util.Patterns
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.myapplication.R
@@ -33,6 +34,11 @@ class RegistroViewModel : ViewModel() {
 
         if (estado.nick.isBlank() || estado.nombre.isBlank() || estado.email.isBlank() || estado.password.isBlank()) {
             _uiState.update { it.copy(errorRes = R.string.registro_error_vacios) }
+            return
+        }
+
+        if (!Patterns.EMAIL_ADDRESS.matcher(estado.email.trim()).matches()) {
+            _uiState.update { it.copy(errorRes = R.string.registro_error_email) }
             return
         }
 
