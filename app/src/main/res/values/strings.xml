@@ -160,5 +160,10 @@
     <string name="crear_boton">Crear juego</string>
     <string name="crear_elegir_portada">Elegir portada</string>
     <string name="crear_portada_elegida">Portada seleccionada</string>
+    <string name="ejemplar_error_vacio">Escribe el código del ejemplar</string>
+    <string name="ejemplar_titulo">Añadir ejemplar</string>
+    <string name="ejemplar_codigo">Código del ejemplar</string>
+    <string name="ejemplar_observaciones">Observaciones (opcional)</string>
+    <string name="ejemplar_boton">Añadir ejemplar</string>
 
 </resources>

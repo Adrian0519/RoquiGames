@@ -8,6 +8,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
 import com.example.myapplication.data.Sesion
+import com.example.myapplication.screens.AnadirEjemplarScreen
 import com.example.myapplication.screens.CarritoScreen
 import com.example.myapplication.screens.CatalogoScreen
 import com.example.myapplication.screens.CrearJuegoScreen
@@ -44,7 +45,8 @@ fun AppNavGraph(
                 )
             } else {
                 PerfilScreen(
-                    onCrearJuego = { navController.navigate(Routes.CREAR_JUEGO) }
+                    onCrearJuego = { navController.navigate(Routes.CREAR_JUEGO) },
+                    onAnadirEjemplares = { navController.irAPestana(Routes.CATALOGO) }
                 )
             }
         }
@@ -69,8 +71,17 @@ fun AppNavGraph(
                 id = id,
                 onVolver = { navController.popBackStack() },
                 onIrALogin = { navController.irAPestana(Routes.PERFIL)},
-                onIrACarrito = { navController.irAPestana(Routes.CARRITO) }
+                onIrACarrito = { navController.irAPestana(Routes.CARRITO) },
+                onAnadirEjemplar = { navController.navigate(Routes.anadirEjemplar(id)) }
             )
+        }
+
+        composable(
+            Routes.ANADIR_EJEMPLAR,
+            arguments = listOf(navArgument("id") { type = NavType.IntType })
+        ) { entrada ->
+            val id = entrada.arguments?.getInt("id") ?: 0
+            AnadirEjemplarScreen(id = id, onVolver = { navController.popBackStack() })
         }
 
 

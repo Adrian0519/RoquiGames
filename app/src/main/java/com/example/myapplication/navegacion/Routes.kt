@@ -9,4 +9,6 @@ object Routes {
     const val DETALLE = "detalle/{id}"
     const val CREAR_JUEGO = "crear_juego"
     fun detalle(id: Int) = "detalle/$id"
+    const val ANADIR_EJEMPLAR = "anadir_ejemplar/{id}"
+    fun anadirEjemplar(id: Int) = "anadir_ejemplar/$id"
 }

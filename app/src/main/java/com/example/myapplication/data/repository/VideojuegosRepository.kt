@@ -2,6 +2,7 @@ package com.example.myapplication.data.repository
 
 import com.example.myapplication.R
 import com.example.myapplication.data.MensajeException
+import com.example.myapplication.data.model.CrearEjemplarDTO
 import com.example.myapplication.data.model.CrearPedidoDTO
 import com.example.myapplication.data.model.CrearVideojuegoDTO
 import com.example.myapplication.data.model.ErrorDTO
@@ -129,6 +130,30 @@ class VideojuegosRepository {
             val cuerpo = bytes.toRequestBody(tipo.toMediaType())
             val parte = MultipartBody.Part.createFormData("imagen", "portada.jpg", cuerpo)
             val respuesta = api.subirImagen(id, parte)
+
+            if (respuesta.isSuccessful) {
+                Result.success(Unit)
+            } else if (respuesta.code() == 401 || respuesta.code() == 403) {
+                Result.failure(MensajeException(R.string.gestion_error_permiso))
+            } else if (respuesta.code() >= 500) {
+                Result.failure(MensajeException(R.string.error_servidor))
+            } else {
+                val mensajeApi = leerError(respuesta.errorBody()?.string())
+                if (mensajeApi != null) {
+                    Result.failure(Exception(mensajeApi))
+                } else {
+                    Result.failure(MensajeException(R.string.error_generico))
+                }
+            }
+        } catch (e: Exception) {
+            Result.failure(MensajeException(R.string.error_conexion))
+        }
+    }
+
+    suspend fun anadirEjemplar(id: Int, ejemplar: CrearEjemplarDTO): Result<Unit>{
+        return try {
+
+        val respuesta = api.anadirEjemplar(id, ejemplar)
 
             if (respuesta.isSuccessful) {
                 Result.success(Unit)

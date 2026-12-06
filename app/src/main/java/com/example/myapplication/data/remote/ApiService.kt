@@ -1,5 +1,6 @@
 package com.example.myapplication.data.remote
 
+import com.example.myapplication.data.model.CrearEjemplarDTO
 import com.example.myapplication.data.model.CrearPedidoDTO
 import com.example.myapplication.data.model.CrearVideojuegoDTO
 import com.example.myapplication.data.model.LoginDTO
@@ -65,4 +66,12 @@ interface ApiService {
         @Path("id") id: Int,
         @Part imagen: MultipartBody.Part
     ): Response<Unit>
+
+    @POST("api/tienda/videojuegos/{id}/ejemplares")
+    suspend fun anadirEjemplar(
+        @Path("id") id: Int,
+        @Body ejemplar: CrearEjemplarDTO
+    ): Response<Unit>
+
+
 }

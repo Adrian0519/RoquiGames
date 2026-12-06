@@ -40,6 +40,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.AsyncImage
 import com.example.myapplication.R
+import com.example.myapplication.components.BotonEnviar
 import com.example.myapplication.components.ChipsGeneros
 import com.example.myapplication.components.MensajeError
 import com.example.myapplication.components.TarjetaPrecio
@@ -57,6 +58,7 @@ fun DetalleScreen(
     onIrALogin: () -> Unit = {},
     onIrACarrito: () -> Unit = {},
     modifier: Modifier = Modifier,
+    onAnadirEjemplar: () -> Unit = {},
     viewModel: DetalleViewModel = viewModel()
 ) {
     val uiState by viewModel.uiState.collectAsState()
@@ -101,6 +103,10 @@ fun DetalleScreen(
 
             uiState.juego?.let { juego ->
                 ContenidoDetalle(juego, alPulsar)
+                if (Sesion.esPersonal) {
+                    Spacer(modifier = Modifier.height(20.dp))
+                    BotonEnviar(stringResource(R.string.ejemplar_titulo), false, onAnadirEjemplar)
+                }
             }
         }
         SnackbarHost(avisos, modifier = Modifier.align(Alignment.BottomCenter))
