@@ -73,5 +73,7 @@ interface ApiService {
         @Body ejemplar: CrearEjemplarDTO
     ): Response<Unit>
 
-
+    @POST("api/admin/empleados")
+    suspend fun crearEmpleado(@Body registrarUsuarioDTO: RegistrarUsuarioDTO): Response<PerfilUsuarioDTO>
+    
 }

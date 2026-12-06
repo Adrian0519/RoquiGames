@@ -23,7 +23,6 @@ fun PerfilScreen(
     modifier: Modifier = Modifier,
     onCrearJuego: () -> Unit = {},
     onAnadirEjemplares: () -> Unit = {},
-    onUsuarios: () -> Unit = {},
     onCrearEmpleado: () -> Unit = {}
 ) {
     val usuario = Sesion.usuario
@@ -53,9 +52,6 @@ fun PerfilScreen(
         if (Sesion.esAdmin) {
             Text(stringResource(R.string.perfil_administracion), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
             Spacer(modifier = Modifier.height(8.dp))
-            Button(onClick = onUsuarios, modifier = Modifier.fillMaxWidth()) {
-                Text(stringResource(R.string.perfil_usuarios))
-            }
             Button(onClick = onCrearEmpleado, modifier = Modifier.fillMaxWidth()) {
                 Text(stringResource(R.string.perfil_crear_empleado))
             }

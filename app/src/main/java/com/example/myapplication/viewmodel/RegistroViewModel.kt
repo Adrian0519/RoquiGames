@@ -28,7 +28,7 @@ class RegistroViewModel : ViewModel() {
     fun cambiarPassword(valor: String) = _uiState.update { it.copy(password = valor, error = null, errorRes = null) }
     fun cambiarRepetirPassword(valor: String) = _uiState.update { it.copy(repetirPassword = valor, error = null, errorRes = null) }
 
-    fun registrar() {
+    fun registrar(paraEmpleado: Boolean = false) {
         val estado = _uiState.value
 
         if (estado.nick.isBlank() || estado.nombre.isBlank() || estado.email.isBlank() || estado.password.isBlank()) {
@@ -52,10 +52,15 @@ class RegistroViewModel : ViewModel() {
                 password = estado.password
             )
 
-            val resultadoRegistro = repository.registrar(dto)
+            val resultadoRegistro = if (paraEmpleado) repository.crearEmpleado(dto) else repository.registrar(dto)
 
             resultadoRegistro.onFailure { e ->
                 mostrarError(e)
+                return@launch
+            }
+
+            if (paraEmpleado) {
+                _uiState.update { it.copy(cargando = false, registrado = true) }
                 return@launch
             }
 

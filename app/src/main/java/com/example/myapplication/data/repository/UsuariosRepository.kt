@@ -57,4 +57,25 @@ class UsuariosRepository {
             null
         }
     }
+
+    suspend fun crearEmpleado(registrarUsuarioDTO: RegistrarUsuarioDTO): Result<PerfilUsuarioDTO> {
+        return try {
+            val respuesta = api.crearEmpleado(registrarUsuarioDTO)
+
+            if (respuesta.isSuccessful && respuesta.body() != null) {
+                Result.success(respuesta.body()!!)
+            } else if (respuesta.code() == 401 || respuesta.code() == 403) {
+                Result.failure(MensajeException(R.string.gestion_error_permiso))
+            } else {
+                val mensajeApi = leerError(respuesta.errorBody()?.string())
+                if (mensajeApi != null) {
+                    Result.failure(Exception(mensajeApi))
+                } else {
+                    Result.failure(MensajeException(R.string.error_generico))
+                }
+            }
+        } catch (e: Exception) {
+            Result.failure(MensajeException(R.string.error_conexion))
+        }
+    }
 }

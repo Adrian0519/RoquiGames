@@ -46,7 +46,8 @@ fun RegistroScreen(
     modifier: Modifier = Modifier,
     viewModel: RegistroViewModel = viewModel(),
     onIrALogin: () -> Unit = {},
-    onRegistrado: () -> Unit = {}
+    onRegistrado: () -> Unit = {},
+    paraEmpleado: Boolean = false
 ) {
     val uiState by viewModel.uiState.collectAsState()
     var verPassword by remember { mutableStateOf(false) }
@@ -55,7 +56,8 @@ fun RegistroScreen(
         if (uiState.registrado) onRegistrado()
     }
 
-    val transformacion = if (verPassword) VisualTransformation.None else PasswordVisualTransformation()
+    val transformacion =
+        if (verPassword) VisualTransformation.None else PasswordVisualTransformation()
 
     Column(
         modifier = modifier
@@ -63,26 +65,57 @@ fun RegistroScreen(
             .verticalScroll(rememberScrollState())
             .padding(20.dp)
     ) {
-        Text(stringResource(R.string.registro_etiqueta), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
-        Text(stringResource(R.string.registro_titulo), style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold)
-        Text(
-            stringResource(R.string.registro_subtitulo),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
+        if (paraEmpleado) {
+            Text(
+                stringResource(R.string.perfil_crear_empleado),
+                style = MaterialTheme.typography.headlineLarge,
+                fontWeight = FontWeight.Bold
+            )
+        } else {
+            Text(
+                stringResource(R.string.registro_etiqueta),
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.primary
+            )
+            Text(
+                stringResource(R.string.registro_titulo),
+                style = MaterialTheme.typography.headlineLarge,
+                fontWeight = FontWeight.Bold
+            )
+            Text(
+                stringResource(R.string.registro_subtitulo),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
 
         Spacer(modifier = Modifier.height(24.dp))
 
-        CampoTexto(uiState.nick, { viewModel.cambiarNick(it) }, stringResource(R.string.registro_nick))
-        CampoTexto(uiState.nombre, { viewModel.cambiarNombre(it) }, stringResource(R.string.registro_nombre))
-        CampoTexto(uiState.apellidos, { viewModel.cambiarApellidos(it) }, stringResource(R.string.registro_apellidos))
+        CampoTexto(
+            uiState.nick,
+            { viewModel.cambiarNick(it) },
+            stringResource(R.string.registro_nick)
+        )
+        CampoTexto(
+            uiState.nombre,
+            { viewModel.cambiarNombre(it) },
+            stringResource(R.string.registro_nombre)
+        )
+        CampoTexto(
+            uiState.apellidos,
+            { viewModel.cambiarApellidos(it) },
+            stringResource(R.string.registro_apellidos)
+        )
         CampoTexto(
             uiState.email, { viewModel.cambiarEmail(it) }, stringResource(R.string.login_email),
             teclado = KeyboardType.Email
         )
         CampoTexto(
-            uiState.password, { viewModel.cambiarPassword(it) }, stringResource(R.string.login_password),
-            teclado = KeyboardType.Password, transformacion = transformacion,
+            uiState.password,
+            { viewModel.cambiarPassword(it) },
+            stringResource(R.string.login_password),
+            teclado = KeyboardType.Password,
+            transformacion = transformacion,
             iconoFinal = {
                 TextButton(onClick = { verPassword = !verPassword }) {
                     Text(stringResource(if (verPassword) R.string.login_ocultar else R.string.login_ver))
@@ -90,26 +123,40 @@ fun RegistroScreen(
             }
         )
         CampoTexto(
-            uiState.repetirPassword, { viewModel.cambiarRepetirPassword(it) }, stringResource(R.string.registro_repetir_password),
-            teclado = KeyboardType.Password, transformacion = transformacion
+            uiState.repetirPassword,
+            { viewModel.cambiarRepetirPassword(it) },
+            stringResource(R.string.registro_repetir_password),
+            teclado = KeyboardType.Password,
+            transformacion = transformacion
         )
 
         MensajeError(error = uiState.error, errorRes = uiState.errorRes)
 
         Spacer(modifier = Modifier.height(20.dp))
 
-        BotonEnviar(stringResource(R.string.registro_boton), uiState.cargando, { viewModel.registrar() })
+        BotonEnviar(
+            stringResource(if (paraEmpleado) R.string.perfil_crear_empleado else R.string.registro_boton),
+            uiState.cargando,
+            { viewModel.registrar(paraEmpleado) }
+        )
 
         Spacer(modifier = Modifier.height(8.dp))
-
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.Center,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Text(stringResource(R.string.registro_ya_tienes_cuenta), color = MaterialTheme.colorScheme.onSurfaceVariant)
-            TextButton(onClick = onIrALogin) {
-                Text(stringResource(R.string.registro_inicia_sesion), fontWeight = FontWeight.Bold)
+        if (!paraEmpleado) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.Center,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    stringResource(R.string.registro_ya_tienes_cuenta),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                TextButton(onClick = onIrALogin) {
+                    Text(
+                        stringResource(R.string.registro_inicia_sesion),
+                        fontWeight = FontWeight.Bold
+                    )
+                }
             }
         }
     }

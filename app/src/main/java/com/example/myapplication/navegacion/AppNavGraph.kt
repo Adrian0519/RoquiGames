@@ -46,7 +46,8 @@ fun AppNavGraph(
             } else {
                 PerfilScreen(
                     onCrearJuego = { navController.navigate(Routes.CREAR_JUEGO) },
-                    onAnadirEjemplares = { navController.irAPestana(Routes.CATALOGO) }
+                    onAnadirEjemplares = { navController.irAPestana(Routes.CATALOGO) },
+                    onCrearEmpleado = { navController.navigate(Routes.CREAR_EMPLEADO) }
                 )
             }
         }
@@ -62,6 +63,13 @@ fun AppNavGraph(
             CrearJuegoScreen(onVolver = { navController.popBackStack() })
         }
 
+        composable(Routes.CREAR_EMPLEADO) {
+            RegistroScreen(
+                paraEmpleado = true,
+                onRegistrado = { navController.popBackStack() }
+            )
+        }
+
         composable(
             Routes.DETALLE,
             arguments = listOf(navArgument("id") { type = NavType.IntType })
@@ -70,7 +78,7 @@ fun AppNavGraph(
             DetalleScreen(
                 id = id,
                 onVolver = { navController.popBackStack() },
-                onIrALogin = { navController.irAPestana(Routes.PERFIL)},
+                onIrALogin = { navController.irAPestana(Routes.PERFIL) },
                 onIrACarrito = { navController.irAPestana(Routes.CARRITO) },
                 onAnadirEjemplar = { navController.navigate(Routes.anadirEjemplar(id)) }
             )

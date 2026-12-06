@@ -11,4 +11,5 @@ object Routes {
     fun detalle(id: Int) = "detalle/$id"
     const val ANADIR_EJEMPLAR = "anadir_ejemplar/{id}"
     fun anadirEjemplar(id: Int) = "anadir_ejemplar/$id"
+    const val CREAR_EMPLEADO = "crear_empleado"
 }

@@ -78,7 +78,6 @@
     <string name="perfil_crear_juego">Crear juego</string>
     <string name="perfil_anadir_ejemplares">Añadir ejemplares</string>
     <string name="perfil_administracion">Administración</string>
-    <string name="perfil_usuarios">Usuarios</string>
     <string name="perfil_crear_empleado">Crear empleado</string>
     <string name="gestion_error_permiso">Necesitas una cuenta de empleado para hacer esto</string>
     <string name="crear_error_vacios">Rellena código, título, plataforma y al menos un género</string>
