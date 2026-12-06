@@ -18,10 +18,6 @@ class InicioViewModel : ViewModel() {
     private val _uiState = MutableStateFlow(InicioUIState())
     val uiState: StateFlow<InicioUIState> = _uiState.asStateFlow()
 
-    init {
-        cargar()
-    }
-
     fun cargar() {
         viewModelScope.launch {
             _uiState.update { it.copy(cargando = true, error = null, errorRes = null) }

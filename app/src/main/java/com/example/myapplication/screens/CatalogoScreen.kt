@@ -16,6 +16,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -43,6 +44,9 @@ fun CatalogoScreen(
     viewModel: CatalogoViewModel = viewModel()
 ) {
     val uiState by viewModel.uiState.collectAsState()
+    LaunchedEffect(Unit) {
+        viewModel.cargarJuegos()
+    }
     LazyVerticalGrid(
         columns = GridCells.Fixed(2),
         modifier = modifier.fillMaxSize(),
@@ -107,7 +111,6 @@ fun CatalogoScreen(
         }
     }
 
-    // Solo se pinta la hoja si hay un filtro abierto
     uiState.filtroAbierto?.let { filtro ->
         HojaFiltro(
             filtro = filtro,
@@ -123,7 +126,7 @@ fun CatalogoScreen(
             onModalidadClick = { viewModel.cambiarModalidad(it) },
             onLimpiar = { viewModel.limpiarFiltros() },
             onAplicar = { viewModel.aplicarFiltros() },
-            onCerrar = { viewModel.cerrarFiltro() }
+            onCerrar = { viewModel.aplicarFiltros() }
         )
     }
 }

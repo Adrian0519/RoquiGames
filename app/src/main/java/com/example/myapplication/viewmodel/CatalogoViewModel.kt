@@ -23,7 +23,6 @@ class CatalogoViewModel : ViewModel() {
     private var busquedaJob: Job? = null
 
     init {
-        cargarJuegos()
         cargarOpciones()
     }
 
@@ -75,10 +74,6 @@ class CatalogoViewModel : ViewModel() {
 
     fun abrirFiltro(filtro: String) {
         _uiState.update { it.copy(filtroAbierto = filtro) }
-    }
-
-    fun cerrarFiltro() {
-        _uiState.update { it.copy(filtroAbierto = null) }
     }
 
     fun alternarPlataforma(nombre: String) {
