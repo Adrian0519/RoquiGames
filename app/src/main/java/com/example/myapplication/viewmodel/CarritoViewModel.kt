@@ -2,7 +2,6 @@ package com.example.myapplication.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import androidx.room.util.copy
 import com.example.myapplication.data.Carrito
 import com.example.myapplication.data.MensajeException
 import com.example.myapplication.data.Sesion
