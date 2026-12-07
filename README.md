@@ -53,9 +53,12 @@ sincronizar Gradle y ejecutarla en el emulador.
 | Rol | Qué puede hacer |
 |---|---|
 | Invitado | Ver el catálogo con filtros y la ficha de cada juego |
-| Cliente | Además, comprar y alquilar desde el carrito y ver su perfil |
-| Empleado | Crear juegos con su portada y añadir ejemplares |
-| Administrador | Además, crear cuentas de empleado |
+| Cliente | Lo mismo que el invitado, y además comprar y alquilar desde el carrito |
+| Empleado | Lo mismo que el invitado, y además crear juegos con su portada y añadir ejemplares |
+| Administrador | Lo mismo que el empleado, y además crear cuentas de empleado |
+
+Todos los usuarios con sesión iniciada tienen una pantalla de perfil, donde se
+muestran su nombre y su rol y desde la que pueden cerrar sesión.
 
 ## Usuarios de prueba
 
