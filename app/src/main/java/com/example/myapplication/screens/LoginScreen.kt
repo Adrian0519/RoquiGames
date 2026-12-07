@@ -44,9 +44,6 @@ import com.example.myapplication.components.CampoTexto
 import com.example.myapplication.components.MensajeError
 import com.example.myapplication.viewmodel.LoginViewModel
 
-
-//TODO: cambiar los text a string resources
-
 @Composable
 fun LoginScreen(
     modifier: Modifier = Modifier,
